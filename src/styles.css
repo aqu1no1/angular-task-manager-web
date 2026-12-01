@@ -12,6 +12,11 @@
   --color-ink: #111113;
   --color-ink-2: #3f3f46;
   --color-ink-3: #6b6b76;
+  --color-ink-muted: #5f5f6b;
+  --color-line-strong: #e0e0e4;
+  --color-line-dashed: #d4d4d8;
+  --color-disabled: #ededf0;
+  --color-skeleton-soft: #f3f3f5;
 
   --color-accent: #4338ca;
   --color-accent-strong: #3730a3;
@@ -31,6 +36,8 @@
   --color-danger: #b42318;
   --color-danger-soft: #fef3f2;
   --color-danger-ring: #fde7e5;
+  --color-danger-line: #f3c2bc;
+  --color-danger-strong: #912018;
 
   --text-display: 28px;
   --text-display--line-height: 34px;
