@@ -26,7 +26,7 @@
         "patterns": [
           {
             "group": ["../*", "../**"],
-            "message": "Use os aliases do tsconfig (@core, @shared, @layout, @features, @environments) em vez de ../"
+            "message": "Use os aliases do tsconfig (@core, @shared, @layout, @features, @environments, @i18n, @testing) em vez de ../"
           }
         ]
       }

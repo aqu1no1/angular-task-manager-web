@@ -1,0 +1,203 @@
+{
+  "common": {
+    "actions": {
+      "save": "Salvar",
+      "saveChanges": "Salvar alterações",
+      "cancel": "Cancelar",
+      "back": "Voltar",
+      "edit": "Editar",
+      "delete": "Excluir",
+      "open": "Abrir",
+      "undo": "Desfazer",
+      "retry": "Tentar novamente",
+      "clearFilters": "Limpar filtros",
+      "moreActions": "Mais ações"
+    },
+    "optional": "opcional",
+    "saving": "Salvando…",
+    "noDueDate": "Sem prazo",
+    "sentInUtc": "Enviado em UTC:"
+  },
+  "nav": {
+    "menu": "Menu",
+    "home": "Início",
+    "tasks": "Tarefas",
+    "archived": "Arquivadas",
+    "newTask": "Nova tarefa",
+    "language": "Idioma"
+  },
+  "language": {
+    "pt-BR": "Português (Brasil)",
+    "en": "English",
+    "es": "Español"
+  },
+  "tasks": {
+    "status": {
+      "Pending": "Pendente",
+      "InProgress": "Em andamento",
+      "Completed": "Concluída",
+      "Cancelled": "Cancelada",
+      "overdue": "Atrasada",
+      "archived": "Arquivada"
+    },
+    "priority": {
+      "Low": "Baixa",
+      "Medium": "Média",
+      "High": "Alta"
+    },
+    "actions": {
+      "start": "Iniciar",
+      "complete": "Concluir",
+      "cancel": "Cancelar tarefa",
+      "archive": "Arquivar",
+      "unarchive": "Desarquivar"
+    },
+    "home": {
+      "greeting": {
+        "morning": "Bom dia.",
+        "afternoon": "Boa tarde.",
+        "evening": "Boa noite."
+      },
+      "subtitle": "Vamos ao que importa hoje.",
+      "quickCreate": {
+        "placeholder": "Título da nova tarefa",
+        "submit": "Criar"
+      },
+      "overview": "Visão geral",
+      "overviewCompleted": "{completed} de {total} tarefas ativas concluídas",
+      "attention": "Precisam de atenção",
+      "seeOverdue": "Ver atrasadas",
+      "upcoming": "Próximos prazos",
+      "seeAll": "Ver todas",
+      "lastCompleted": "Concluída por último:",
+      "emptyTitle": "Nenhuma tarefa ainda",
+      "emptyText": "Crie a primeira tarefa para ver o resumo, os prazos e o que precisa de atenção aqui."
+    },
+    "list": {
+      "title": "Tarefas",
+      "count": "{count, plural, =0 {Nenhuma tarefa} one {# tarefa} other {# tarefas}}",
+      "overdueCount": "{count, plural, one {# atrasada} other {# atrasadas}}",
+      "tabs": {
+        "all": "Todas",
+        "Pending": "Pendentes",
+        "InProgress": "Em andamento",
+        "Completed": "Concluídas",
+        "Cancelled": "Canceladas"
+      },
+      "search": "Buscar por título ou descrição",
+      "priority": "Prioridade",
+      "priorityAll": "Todas",
+      "onlyOverdue": "Somente atrasadas",
+      "sortLabel": "Ordenar",
+      "sort": {
+        "Newest": "Mais recentes",
+        "DueDate": "Prazo mais próximo"
+      },
+      "columns": {
+        "title": "Título",
+        "status": "Status",
+        "priority": "Prioridade",
+        "dueDate": "Prazo",
+        "actions": "Ações"
+      },
+      "showing": "Mostrando {from}–{to} de {total}",
+      "emptyTitle": "Nenhuma tarefa encontrada",
+      "emptyText": "Ajuste os filtros ou crie uma tarefa.",
+      "loadErrorTitle": "Não foi possível carregar as tarefas",
+      "loadErrorText": "A API não respondeu. Confira se ela está em execução e tente novamente."
+    },
+    "new": {
+      "title": "Nova tarefa",
+      "subtitle": "Toda tarefa começa como Pendente. O status muda depois, pela própria tarefa.",
+      "submit": "Criar tarefa"
+    },
+    "form": {
+      "title": "Título",
+      "description": "Descrição",
+      "priority": "Prioridade",
+      "dueDate": "Prazo",
+      "statusHint": "O status muda pelas ações da tarefa, não aqui."
+    },
+    "lifecycle": {
+      "title": "Ciclo de vida",
+      "allowed": "Transições permitidas depois de criar a tarefa.",
+      "current": "Etapa atual e próximas transições possíveis.",
+      "finalStates": "Concluída e Cancelada são estados finais.",
+      "onlyCompletedArchive": "Só tarefas concluídas podem ser arquivadas.",
+      "serverDate": "A data de conclusão é registrada pelo servidor."
+    },
+    "detail": {
+      "title": "Tarefa",
+      "back": "Voltar para tarefas",
+      "description": "Descrição",
+      "details": "Detalhes",
+      "createdAt": "Criada em",
+      "updatedAt": "Atualizada em",
+      "completedAt": "Concluída em",
+      "archived": "Arquivada",
+      "readOnly": "Somente leitura. Tarefas arquivadas não podem ser editadas, mudar de status nem ser excluídas.",
+      "cancelledFinal": "Cancelada é um estado final: só é possível excluir."
+    },
+    "archived": {
+      "title": "Arquivadas",
+      "subtitle": "Tarefas concluídas que saíram da lista principal. Desarquivar não altera o status.",
+      "search": "Buscar arquivadas",
+      "emptyTitle": "Nenhuma tarefa arquivada"
+    },
+    "dialogs": {
+      "delete": {
+        "title": "Excluir tarefa?",
+        "text": "“{title}” será removida permanentemente. Essa ação não pode ser desfeita."
+      },
+      "cancel": {
+        "title": "Cancelar tarefa?",
+        "text": "“{title}” vai para Cancelada, um estado final: não volta para pendente e não pode ser concluída."
+      },
+      "unsaved": {
+        "title": "Descartar alterações?",
+        "text": "O que você digitou ainda não foi salvo e será perdido.",
+        "keep": "Continuar editando",
+        "discard": "Descartar"
+      }
+    },
+    "toasts": {
+      "created": "Tarefa criada como Pendente",
+      "archived": "Tarefa arquivada",
+      "unarchived": "“{title}” voltou para a lista",
+      "deleted": "Tarefa excluída"
+    }
+  },
+  "validation": {
+    "title": {
+      "required": "O título não pode ficar em branco.",
+      "length": "O título precisa ter entre 3 e 100 caracteres."
+    },
+    "description": {
+      "length": "A descrição pode ter até 2.000 caracteres."
+    },
+    "priority": {
+      "required": "Escolha uma prioridade."
+    }
+  },
+  "errors": {
+    "http": {
+      "network": "Sem conexão com a API. Nada foi alterado; tente de novo.",
+      "400": "Revise os campos destacados. Nada foi salvo.",
+      "404": "Essa tarefa não existe mais. Ela pode ter sido excluída ou o link está incorreto.",
+      "409": "A ação não é permitida no estado atual da tarefa.",
+      "500": "Erro inesperado no servidor. O que você digitou continua aqui."
+    },
+    "api": {
+      "VALIDATION_FAILED": "A API recusou um ou mais campos. Nada foi salvo.",
+      "TASK_NOT_FOUND": "Essa tarefa não existe mais.",
+      "INVALID_TRANSITION": "Essa mudança de status não é permitida. Ex.: uma tarefa cancelada não pode ser concluída.",
+      "TASK_NOT_EDITABLE": "A tarefa foi concluída ou cancelada e não pode mais ser editada.",
+      "TASK_ARCHIVED": "Tarefas arquivadas são somente leitura. Desarquive para alterar.",
+      "TASK_NOT_COMPLETED": "Só tarefas concluídas podem ser arquivadas.",
+      "TASK_NOT_ARCHIVED": "A tarefa não está arquivada."
+    }
+  },
+  "notFound": {
+    "title": "Página não encontrada"
+  }
+}

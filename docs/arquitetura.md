@@ -117,6 +117,8 @@ Use os aliases do `tsconfig.json` em vez de caminhos relativos que sobem pastas 
 | `@layout/*` | `src/app/layout/*` |
 | `@features/*` | `src/app/features/*` |
 | `@environments/*` | `src/environments/*` |
+| `@i18n/*` | `public/i18n/*` (JSON de tradução, usado nos testes) |
+| `@testing/*` | `src/testing/*` (helpers de teste) |
 
 ```ts
 import { LanguageService } from '@core/i18n/language.service';
