@@ -11,7 +11,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
  *
  * @example
  * ```html
- * <a routerLink="/">Início</a>
+ * <a routerLink="/">{{ 'nav.home' | transloco }}</a>
  * ```
  */
 @Component({

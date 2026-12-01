@@ -3,9 +3,9 @@ import { Title } from '@angular/platform-browser';
 import { TitleStrategy, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 
-import { translocoTesting } from '../testing/i18n';
+import { translocoTesting } from '@testing/i18n';
 import { routes } from './app.routes';
-import { TranslatedTitleStrategy } from './core/i18n/translated-title-strategy';
+import { TranslatedTitleStrategy } from '@core/i18n/translated-title-strategy';
 
 describe('app routes', () => {
   beforeEach(() => {

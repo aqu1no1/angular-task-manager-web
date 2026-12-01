@@ -1,6 +1,6 @@
-import en from '../../../../public/i18n/en.json';
-import es from '../../../../public/i18n/es.json';
-import ptBR from '../../../../public/i18n/pt-BR.json';
+import en from '@i18n/en.json';
+import es from '@i18n/es.json';
+import ptBR from '@i18n/pt-BR.json';
 
 function leaves(value: unknown, prefix = ''): [string, unknown][] {
   if (typeof value !== 'object' || value === null) return [[prefix, value]];

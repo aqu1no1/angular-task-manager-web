@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { TranslocoService } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 
-import { translocoTesting } from '../../../testing/i18n';
+import { translocoTesting } from '@testing/i18n';
 import { LANGUAGE_STORAGE_KEY, LanguageService } from './language.service';
 
 async function init() {
