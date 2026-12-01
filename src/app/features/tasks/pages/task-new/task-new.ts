@@ -1,7 +1,17 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 /**
- * Criação de tarefa (`/tasks/new`). Ganha o formulário na issue #14.
+ * Tela de criação de tarefa.
+ *
+ * Por enquanto mostra só o título. O formulário, as validações e o aviso de
+ * alterações não salvas entram na issue #14.
+ *
+ * Carregada sob demanda pela rota `/tasks/new` em `app.routes.ts`.
+ *
+ * @example
+ * ```html
+ * <a routerLink="/tasks/new">Nova tarefa</a>
+ * ```
  */
 @Component({
   selector: 'app-task-new',

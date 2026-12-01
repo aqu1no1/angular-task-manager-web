@@ -1,7 +1,17 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 /**
- * Lista de tarefas (`/tasks`). Ganha filtros, tabela e paginação na issue #12.
+ * Lista de tarefas.
+ *
+ * Por enquanto mostra só o título. Filtros, ordenação, tabela e paginação
+ * entram na issue #12.
+ *
+ * Carregada sob demanda pela rota `/tasks` em `app.routes.ts`.
+ *
+ * @example
+ * ```html
+ * <a routerLink="/tasks">Tarefas</a>
+ * ```
  */
 @Component({
   selector: 'app-task-list',

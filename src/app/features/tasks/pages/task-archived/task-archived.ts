@@ -1,7 +1,17 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 /**
- * Tarefas arquivadas (`/tasks/archived`). Ganha tabela e desarquivar na issue #17.
+ * Lista de tarefas arquivadas.
+ *
+ * Por enquanto mostra só o título. A tabela, a busca e a ação de desarquivar
+ * entram na issue #17.
+ *
+ * Carregada sob demanda pela rota `/tasks/archived` em `app.routes.ts`.
+ *
+ * @example
+ * ```html
+ * <a routerLink="/tasks/archived">Arquivadas</a>
+ * ```
  */
 @Component({
   selector: 'app-task-archived',
