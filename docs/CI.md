@@ -21,7 +21,19 @@ Dockerfile
 CHANGELOG.md
 ```
 
-## Pipeline CI proposta (ainda não implementada)
+## Pipeline CI
+
+O `.github/workflows/ci.yml` roda em todo Pull Request e em push na `main`, com três jobs em paralelo:
+
+| Job | Comandos |
+|---|---|
+| Lint and format | `pnpm lint` (Oxlint, avisos viram erro) e `pnpm format:check` (Oxfmt) |
+| Unit tests | `pnpm test` (Vitest pelo builder `@angular/build:unit-test`) |
+| Build | `pnpm build` (inclui a checagem dos templates pelo compilador Angular) |
+
+Todos instalam com `pnpm install --frozen-lockfile` e Node 24. O job de E2E entra com o Playwright, na issue #20.
+
+Visão completa planejada:
 
 ```text
 Pull Request / push main

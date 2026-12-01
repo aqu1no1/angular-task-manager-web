@@ -26,9 +26,7 @@ export const routes: Routes = [
         path: 'archived',
         title: 'Arquivadas · Task Manager',
         loadComponent: () =>
-          import('@features/tasks/pages/task-archived/task-archived').then(
-            (m) => m.TaskArchived,
-          ),
+          import('@features/tasks/pages/task-archived/task-archived').then((m) => m.TaskArchived),
       },
       {
         path: ':id',
