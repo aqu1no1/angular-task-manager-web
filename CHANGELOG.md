@@ -10,5 +10,6 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 - Documentação inicial: stack, estrutura de pastas, configuração e contrato da API, estratégia de testes, CI e releases, telas e fluxos, e roadmap.
 - README em português e inglês e template de pull request.
+- Aplicação Angular com as rotas `/`, `/tasks`, `/tasks/new`, `/tasks/archived`, `/tasks/:id` e página 404, ainda sem conteúdo, com as cores, fontes e ícone do design 1.2.0.
 
 [unreleased]: https://github.com/aqu1no1/angular-task-manager-web/commits/main

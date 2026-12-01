@@ -4,7 +4,7 @@ O plano é aprender Angular **escrevendo o código pessoalmente**, usando os doc
 
 ## Etapas
 
-- [ ] **1. Criar Angular + PNPM + Tailwind**: projeto, build, estilos globais e roteamento.
+- [x] **1. Criar Angular + PNPM + Tailwind**: projeto, build, estilos globais e roteamento.
 - [ ] **2. Criar a feature `tasks`**: rota `/tasks` e `task-list` com dados simulados locais.
 - [ ] **3. Criar componentes próprios**: `task-card` e um estado vazio com Tailwind.
 - [ ] **4. Criar `task-api`**: configurar `provideHttpClient()` e a chamada de listagem.

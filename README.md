@@ -14,7 +14,7 @@ Front-end do Task Manager em Angular, consumindo a [API em ASP.NET Core](https:/
 
 **Tecnologias:** `Angular` · `TypeScript` · `Tailwind CSS` · `RxJS` · `Signals` · `Reactive Forms` · `Vitest` · `Playwright` · `Oxlint` · `Oxfmt` · `PNPM` · `Docker`
 
-> **Status:** documentação e decisões prontas; o código Angular ainda vai ser escrito, seguindo o [roadmap](docs/roadmap.md).
+> **Status:** projeto Angular criado, com Tailwind, os tokens do design e as rotas das telas; as telas são construídas seguindo o [roadmap](docs/roadmap.md) e as [issues](https://github.com/aqu1no1/angular-task-manager-web/issues).
 
 ## Demonstração
 
