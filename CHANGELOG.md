@@ -1,0 +1,14 @@
+# Changelog
+
+Todas as mudanças relevantes deste projeto serão documentadas neste arquivo.
+
+O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/), e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Documentação inicial: stack, estrutura de pastas, configuração e contrato da API, estratégia de testes, CI e releases, telas e fluxos, e roadmap.
+- README em português e inglês e template de pull request.
+
+[unreleased]: https://github.com/aqu1no1/angular-task-manager-web/commits/main
