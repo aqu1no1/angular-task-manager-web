@@ -1,15 +1,19 @@
 {
   "name": "angular-task-manager-web",
   "version": "0.0.0",
+  "private": true,
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "lint": "oxlint --deny-warnings",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "ng test --watch=false",
+    "test:watch": "ng test",
+    "test:coverage": "ng test --watch=false --coverage"
   },
-  "private": true,
-  "packageManager": "pnpm@12.15.0",
   "dependencies": {
     "@angular/common": "^22.3.0",
     "@angular/compiler": "^22.3.0",
@@ -17,6 +21,8 @@
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
+    "@jsverse/transloco": "^8.4.0",
+    "@jsverse/transloco-messageformat": "^8.4.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
@@ -26,10 +32,12 @@
     "@angular/compiler-cli": "^22.3.0",
     "@tailwindcss/postcss": "^4.3.5",
     "jsdom": "^31.0.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "postcss": "^8.5.34",
-    "prettier": "^3.8.1",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.2",
     "vitest": "^5.0.0"
-  }
+  },
+  "packageManager": "pnpm@12.15.0"
 }

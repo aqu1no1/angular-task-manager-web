@@ -4,7 +4,7 @@ export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
-    title: 'Início · Task Manager',
+    title: 'nav.home',
     loadComponent: () => import('@features/tasks/pages/home/home').then((m) => m.Home),
   },
   {
@@ -12,27 +12,25 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        title: 'Tarefas · Task Manager',
+        title: 'nav.tasks',
         loadComponent: () =>
           import('@features/tasks/pages/task-list/task-list').then((m) => m.TaskList),
       },
       {
         path: 'new',
-        title: 'Nova tarefa · Task Manager',
+        title: 'tasks.new.title',
         loadComponent: () =>
           import('@features/tasks/pages/task-new/task-new').then((m) => m.TaskNew),
       },
       {
         path: 'archived',
-        title: 'Arquivadas · Task Manager',
+        title: 'nav.archived',
         loadComponent: () =>
-          import('@features/tasks/pages/task-archived/task-archived').then(
-            (m) => m.TaskArchived,
-          ),
+          import('@features/tasks/pages/task-archived/task-archived').then((m) => m.TaskArchived),
       },
       {
         path: ':id',
-        title: 'Tarefa · Task Manager',
+        title: 'tasks.detail.title',
         loadComponent: () =>
           import('@features/tasks/pages/task-detail/task-detail').then((m) => m.TaskDetail),
       },
@@ -40,7 +38,7 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    title: 'Página não encontrada · Task Manager',
+    title: 'notFound.title',
     loadComponent: () =>
       import('@features/tasks/pages/not-found/not-found').then((m) => m.NotFound),
   },
