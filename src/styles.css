@@ -1,0 +1,76 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+  --color-canvas: #f7f7f8;
+  --color-surface: #ffffff;
+  --color-fill: #f1f1f3;
+  --color-line: #e6e6e9;
+  --color-line-soft: #efeff2;
+  --color-ink: #111113;
+  --color-ink-2: #3f3f46;
+  --color-ink-3: #6b6b76;
+
+  --color-accent: #4338ca;
+  --color-accent-strong: #3730a3;
+  --color-accent-soft: #eef0ff;
+  --color-accent-ring: #e0e7ff;
+
+  --color-pending: #3f3f46;
+  --color-pending-soft: #f1f1f3;
+  --color-progress: #1d4ed8;
+  --color-progress-soft: #eaf1ff;
+  --color-done: #15803d;
+  --color-done-soft: #e7f6ec;
+  --color-cancelled: #52525b;
+  --color-cancelled-soft: #f4f4f5;
+  --color-warning: #c2410c;
+  --color-warning-soft: #fff1e8;
+  --color-danger: #b42318;
+  --color-danger-soft: #fef3f2;
+  --color-danger-ring: #fde7e5;
+
+  --text-display: 28px;
+  --text-display--line-height: 34px;
+  --text-display--font-weight: 600;
+  --text-title: 17px;
+  --text-title--line-height: 24px;
+  --text-title--font-weight: 600;
+  --text-section: 15px;
+  --text-section--line-height: 22px;
+  --text-section--font-weight: 600;
+  --text-body: 14px;
+  --text-body--line-height: 22px;
+  --text-support: 13px;
+  --text-support--line-height: 20px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+
+  --radius-sm: 8px;
+  --radius-field: 10px;
+  --radius-card: 14px;
+  --radius-modal: 16px;
+
+  --shadow-toast: 0 8px 24px rgba(17, 17, 19, 0.1);
+  --shadow-menu: 0 8px 24px rgba(17, 17, 19, 0.08);
+  --shadow-modal: 0 24px 48px rgba(17, 17, 19, 0.2);
+  --shadow-drawer: 16px 0 40px rgba(17, 17, 19, 0.08);
+  --shadow-focus: 0 0 0 2px #ffffff, 0 0 0 4px #4338ca;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-canvas font-sans text-body text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--shadow-focus);
+  }
+}

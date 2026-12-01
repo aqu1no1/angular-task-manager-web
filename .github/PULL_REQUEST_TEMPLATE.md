@@ -39,6 +39,8 @@
 
 - [ ] Segue a estrutura feature-based (`core/`, `shared/ui/`, `features/<feature>/pages|components|data-access|models`, `layout/`)
 - [ ] Componentes standalone, sem NgModules
+- [ ] Imports com os aliases (`@core`, `@shared`, `@layout`, `@features`, `@environments`), sem `../`
+- [ ] JSDoc nos componentes novos (resumo, comportamento e `@example`) e em cada `input()`/`output()`
 - [ ] Chamadas HTTP só em `data-access/` com `HttpClient`, nunca direto no componente
 - [ ] Signals para estado local e RxJS para fluxos HTTP
 - [ ] Formulários com Reactive Forms tipados
