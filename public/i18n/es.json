@@ -1,0 +1,203 @@
+{
+  "common": {
+    "actions": {
+      "save": "Guardar",
+      "saveChanges": "Guardar cambios",
+      "cancel": "Cancelar",
+      "back": "Volver",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "open": "Abrir",
+      "undo": "Deshacer",
+      "retry": "Reintentar",
+      "clearFilters": "Limpiar filtros",
+      "moreActions": "Más acciones"
+    },
+    "optional": "opcional",
+    "saving": "Guardando…",
+    "noDueDate": "Sin fecha límite",
+    "sentInUtc": "Enviado en UTC:"
+  },
+  "nav": {
+    "menu": "Menú",
+    "home": "Inicio",
+    "tasks": "Tareas",
+    "archived": "Archivadas",
+    "newTask": "Nueva tarea",
+    "language": "Idioma"
+  },
+  "language": {
+    "pt-BR": "Português (Brasil)",
+    "en": "English",
+    "es": "Español"
+  },
+  "tasks": {
+    "status": {
+      "Pending": "Pendiente",
+      "InProgress": "En curso",
+      "Completed": "Completada",
+      "Cancelled": "Cancelada",
+      "overdue": "Atrasada",
+      "archived": "Archivada"
+    },
+    "priority": {
+      "Low": "Baja",
+      "Medium": "Media",
+      "High": "Alta"
+    },
+    "actions": {
+      "start": "Iniciar",
+      "complete": "Completar",
+      "cancel": "Cancelar tarea",
+      "archive": "Archivar",
+      "unarchive": "Desarchivar"
+    },
+    "home": {
+      "greeting": {
+        "morning": "Buenos días.",
+        "afternoon": "Buenas tardes.",
+        "evening": "Buenas noches."
+      },
+      "subtitle": "Vamos a lo que importa hoy.",
+      "quickCreate": {
+        "placeholder": "Título de la nueva tarea",
+        "submit": "Crear"
+      },
+      "overview": "Resumen",
+      "overviewCompleted": "{completed} de {total} tareas activas completadas",
+      "attention": "Requieren atención",
+      "seeOverdue": "Ver atrasadas",
+      "upcoming": "Próximos vencimientos",
+      "seeAll": "Ver todas",
+      "lastCompleted": "Completada por última vez:",
+      "emptyTitle": "Aún no hay tareas",
+      "emptyText": "Crea la primera tarea para ver aquí el resumen, los vencimientos y lo que requiere atención."
+    },
+    "list": {
+      "title": "Tareas",
+      "count": "{count, plural, =0 {Ninguna tarea} one {# tarea} other {# tareas}}",
+      "overdueCount": "{count, plural, one {# atrasada} other {# atrasadas}}",
+      "tabs": {
+        "all": "Todas",
+        "Pending": "Pendientes",
+        "InProgress": "En curso",
+        "Completed": "Completadas",
+        "Cancelled": "Canceladas"
+      },
+      "search": "Buscar por título o descripción",
+      "priority": "Prioridad",
+      "priorityAll": "Todas",
+      "onlyOverdue": "Solo atrasadas",
+      "sortLabel": "Ordenar",
+      "sort": {
+        "Newest": "Más recientes",
+        "DueDate": "Vencimiento más próximo"
+      },
+      "columns": {
+        "title": "Título",
+        "status": "Estado",
+        "priority": "Prioridad",
+        "dueDate": "Vencimiento",
+        "actions": "Acciones"
+      },
+      "showing": "Mostrando {from}–{to} de {total}",
+      "emptyTitle": "No se encontraron tareas",
+      "emptyText": "Ajusta los filtros o crea una tarea.",
+      "loadErrorTitle": "No se pudieron cargar las tareas",
+      "loadErrorText": "La API no respondió. Comprueba que esté en ejecución e inténtalo de nuevo."
+    },
+    "new": {
+      "title": "Nueva tarea",
+      "subtitle": "Toda tarea empieza como Pendiente. El estado cambia después, desde la propia tarea.",
+      "submit": "Crear tarea"
+    },
+    "form": {
+      "title": "Título",
+      "description": "Descripción",
+      "priority": "Prioridad",
+      "dueDate": "Vencimiento",
+      "statusHint": "El estado cambia con las acciones de la tarea, no aquí."
+    },
+    "lifecycle": {
+      "title": "Ciclo de vida",
+      "allowed": "Transiciones permitidas después de crear la tarea.",
+      "current": "Etapa actual y próximas transiciones posibles.",
+      "finalStates": "Completada y Cancelada son estados finales.",
+      "onlyCompletedArchive": "Solo se pueden archivar las tareas completadas.",
+      "serverDate": "La fecha de finalización la registra el servidor."
+    },
+    "detail": {
+      "title": "Tarea",
+      "back": "Volver a las tareas",
+      "description": "Descripción",
+      "details": "Detalles",
+      "createdAt": "Creada",
+      "updatedAt": "Actualizada",
+      "completedAt": "Completada",
+      "archived": "Archivada",
+      "readOnly": "Solo lectura. Las tareas archivadas no se pueden editar, cambiar de estado ni eliminar.",
+      "cancelledFinal": "Cancelada es un estado final: solo se puede eliminar."
+    },
+    "archived": {
+      "title": "Archivadas",
+      "subtitle": "Tareas completadas que salieron de la lista principal. Desarchivar no cambia el estado.",
+      "search": "Buscar archivadas",
+      "emptyTitle": "No hay tareas archivadas"
+    },
+    "dialogs": {
+      "delete": {
+        "title": "¿Eliminar tarea?",
+        "text": "“{title}” se eliminará de forma permanente. Esta acción no se puede deshacer."
+      },
+      "cancel": {
+        "title": "¿Cancelar tarea?",
+        "text": "“{title}” pasará a Cancelada, un estado final: no vuelve a pendiente ni se puede completar."
+      },
+      "unsaved": {
+        "title": "¿Descartar cambios?",
+        "text": "Lo que escribiste aún no se guardó y se perderá.",
+        "keep": "Seguir editando",
+        "discard": "Descartar"
+      }
+    },
+    "toasts": {
+      "created": "Tarea creada como Pendiente",
+      "archived": "Tarea archivada",
+      "unarchived": "“{title}” volvió a la lista",
+      "deleted": "Tarea eliminada"
+    }
+  },
+  "validation": {
+    "title": {
+      "required": "El título no puede estar vacío.",
+      "length": "El título debe tener entre 3 y 100 caracteres."
+    },
+    "description": {
+      "length": "La descripción puede tener hasta 2.000 caracteres."
+    },
+    "priority": {
+      "required": "Elige una prioridad."
+    }
+  },
+  "errors": {
+    "http": {
+      "network": "Sin conexión con la API. No se cambió nada; inténtalo de nuevo.",
+      "400": "Revisa los campos destacados. No se guardó nada.",
+      "404": "Esta tarea ya no existe. Puede que se haya eliminado o que el enlace sea incorrecto.",
+      "409": "Esta acción no está permitida en el estado actual de la tarea.",
+      "500": "Error inesperado del servidor. Lo que escribiste sigue aquí."
+    },
+    "api": {
+      "VALIDATION_FAILED": "La API rechazó uno o más campos. No se guardó nada.",
+      "TASK_NOT_FOUND": "Esta tarea ya no existe.",
+      "INVALID_TRANSITION": "Este cambio de estado no está permitido. P. ej.: una tarea cancelada no se puede completar.",
+      "TASK_NOT_EDITABLE": "La tarea se completó o canceló y ya no se puede editar.",
+      "TASK_ARCHIVED": "Las tareas archivadas son de solo lectura. Desarchívala para modificarla.",
+      "TASK_NOT_COMPLETED": "Solo se pueden archivar las tareas completadas.",
+      "TASK_NOT_ARCHIVED": "La tarea no está archivada."
+    }
+  },
+  "notFound": {
+    "title": "Página no encontrada"
+  }
+}

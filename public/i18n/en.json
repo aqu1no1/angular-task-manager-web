@@ -1,0 +1,203 @@
+{
+  "common": {
+    "actions": {
+      "save": "Save",
+      "saveChanges": "Save changes",
+      "cancel": "Cancel",
+      "back": "Back",
+      "edit": "Edit",
+      "delete": "Delete",
+      "open": "Open",
+      "undo": "Undo",
+      "retry": "Try again",
+      "clearFilters": "Clear filters",
+      "moreActions": "More actions"
+    },
+    "optional": "optional",
+    "saving": "Saving…",
+    "noDueDate": "No due date",
+    "sentInUtc": "Sent in UTC:"
+  },
+  "nav": {
+    "menu": "Menu",
+    "home": "Home",
+    "tasks": "Tasks",
+    "archived": "Archived",
+    "newTask": "New task",
+    "language": "Language"
+  },
+  "language": {
+    "pt-BR": "Português (Brasil)",
+    "en": "English",
+    "es": "Español"
+  },
+  "tasks": {
+    "status": {
+      "Pending": "Pending",
+      "InProgress": "In progress",
+      "Completed": "Completed",
+      "Cancelled": "Cancelled",
+      "overdue": "Overdue",
+      "archived": "Archived"
+    },
+    "priority": {
+      "Low": "Low",
+      "Medium": "Medium",
+      "High": "High"
+    },
+    "actions": {
+      "start": "Start",
+      "complete": "Complete",
+      "cancel": "Cancel task",
+      "archive": "Archive",
+      "unarchive": "Unarchive"
+    },
+    "home": {
+      "greeting": {
+        "morning": "Good morning.",
+        "afternoon": "Good afternoon.",
+        "evening": "Good evening."
+      },
+      "subtitle": "Let's get to what matters today.",
+      "quickCreate": {
+        "placeholder": "New task title",
+        "submit": "Create"
+      },
+      "overview": "Overview",
+      "overviewCompleted": "{completed} of {total} active tasks completed",
+      "attention": "Need attention",
+      "seeOverdue": "See overdue",
+      "upcoming": "Upcoming due dates",
+      "seeAll": "See all",
+      "lastCompleted": "Last completed:",
+      "emptyTitle": "No tasks yet",
+      "emptyText": "Create your first task to see the summary, due dates and what needs attention here."
+    },
+    "list": {
+      "title": "Tasks",
+      "count": "{count, plural, =0 {No tasks} one {# task} other {# tasks}}",
+      "overdueCount": "{count, plural, other {# overdue}}",
+      "tabs": {
+        "all": "All",
+        "Pending": "Pending",
+        "InProgress": "In progress",
+        "Completed": "Completed",
+        "Cancelled": "Cancelled"
+      },
+      "search": "Search by title or description",
+      "priority": "Priority",
+      "priorityAll": "All",
+      "onlyOverdue": "Only overdue",
+      "sortLabel": "Sort",
+      "sort": {
+        "Newest": "Newest",
+        "DueDate": "Soonest due date"
+      },
+      "columns": {
+        "title": "Title",
+        "status": "Status",
+        "priority": "Priority",
+        "dueDate": "Due date",
+        "actions": "Actions"
+      },
+      "showing": "Showing {from}–{to} of {total}",
+      "emptyTitle": "No tasks found",
+      "emptyText": "Adjust the filters or create a task.",
+      "loadErrorTitle": "Could not load the tasks",
+      "loadErrorText": "The API did not respond. Check that it is running and try again."
+    },
+    "new": {
+      "title": "New task",
+      "subtitle": "Every task starts as Pending. The status changes later, from the task itself.",
+      "submit": "Create task"
+    },
+    "form": {
+      "title": "Title",
+      "description": "Description",
+      "priority": "Priority",
+      "dueDate": "Due date",
+      "statusHint": "The status changes through the task actions, not here."
+    },
+    "lifecycle": {
+      "title": "Lifecycle",
+      "allowed": "Transitions allowed after creating the task.",
+      "current": "Current step and possible next transitions.",
+      "finalStates": "Completed and Cancelled are final states.",
+      "onlyCompletedArchive": "Only completed tasks can be archived.",
+      "serverDate": "The completion date is recorded by the server."
+    },
+    "detail": {
+      "title": "Task",
+      "back": "Back to tasks",
+      "description": "Description",
+      "details": "Details",
+      "createdAt": "Created",
+      "updatedAt": "Updated",
+      "completedAt": "Completed",
+      "archived": "Archived",
+      "readOnly": "Read only. Archived tasks cannot be edited, change status or be deleted.",
+      "cancelledFinal": "Cancelled is a final state: it can only be deleted."
+    },
+    "archived": {
+      "title": "Archived",
+      "subtitle": "Completed tasks removed from the main list. Unarchiving does not change the status.",
+      "search": "Search archived",
+      "emptyTitle": "No archived tasks"
+    },
+    "dialogs": {
+      "delete": {
+        "title": "Delete task?",
+        "text": "“{title}” will be permanently removed. This cannot be undone."
+      },
+      "cancel": {
+        "title": "Cancel task?",
+        "text": "“{title}” moves to Cancelled, a final state: it cannot go back to pending or be completed."
+      },
+      "unsaved": {
+        "title": "Discard changes?",
+        "text": "What you typed has not been saved and will be lost.",
+        "keep": "Keep editing",
+        "discard": "Discard"
+      }
+    },
+    "toasts": {
+      "created": "Task created as Pending",
+      "archived": "Task archived",
+      "unarchived": "“{title}” is back in the list",
+      "deleted": "Task deleted"
+    }
+  },
+  "validation": {
+    "title": {
+      "required": "The title cannot be blank.",
+      "length": "The title must have between 3 and 100 characters."
+    },
+    "description": {
+      "length": "The description can have up to 2,000 characters."
+    },
+    "priority": {
+      "required": "Choose a priority."
+    }
+  },
+  "errors": {
+    "http": {
+      "network": "No connection to the API. Nothing changed; try again.",
+      "400": "Check the highlighted fields. Nothing was saved.",
+      "404": "This task no longer exists. It may have been deleted or the link is wrong.",
+      "409": "This action is not allowed in the task's current state.",
+      "500": "Unexpected server error. What you typed is still here."
+    },
+    "api": {
+      "VALIDATION_FAILED": "The API rejected one or more fields. Nothing was saved.",
+      "TASK_NOT_FOUND": "This task no longer exists.",
+      "INVALID_TRANSITION": "This status change is not allowed. E.g.: a cancelled task cannot be completed.",
+      "TASK_NOT_EDITABLE": "The task was completed or cancelled and can no longer be edited.",
+      "TASK_ARCHIVED": "Archived tasks are read only. Unarchive to change them.",
+      "TASK_NOT_COMPLETED": "Only completed tasks can be archived.",
+      "TASK_NOT_ARCHIVED": "The task is not archived."
+    }
+  },
+  "notFound": {
+    "title": "Page not found"
+  }
+}
