@@ -2,7 +2,17 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 /**
- * Página inicial (`/`). Ganha resumo, criação rápida e prazos na issue #18.
+ * Página inicial do Task Manager.
+ *
+ * Por enquanto mostra só o título. O resumo das tarefas, a criação rápida e os
+ * próximos prazos entram na issue #18.
+ *
+ * Carregada sob demanda pela rota `/` em `app.routes.ts`.
+ *
+ * @example
+ * ```html
+ * <a routerLink="/">Início</a>
+ * ```
  */
 @Component({
   selector: 'app-home',

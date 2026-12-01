@@ -5,7 +5,7 @@ export const routes: Routes = [
     path: '',
     pathMatch: 'full',
     title: 'nav.home',
-    loadComponent: () => import('./features/tasks/pages/home/home').then((m) => m.Home),
+    loadComponent: () => import('@features/tasks/pages/home/home').then((m) => m.Home),
   },
   {
     path: 'tasks',
@@ -14,25 +14,25 @@ export const routes: Routes = [
         path: '',
         title: 'nav.tasks',
         loadComponent: () =>
-          import('./features/tasks/pages/task-list/task-list').then((m) => m.TaskList),
+          import('@features/tasks/pages/task-list/task-list').then((m) => m.TaskList),
       },
       {
         path: 'new',
         title: 'tasks.new.title',
         loadComponent: () =>
-          import('./features/tasks/pages/task-new/task-new').then((m) => m.TaskNew),
+          import('@features/tasks/pages/task-new/task-new').then((m) => m.TaskNew),
       },
       {
         path: 'archived',
         title: 'nav.archived',
         loadComponent: () =>
-          import('./features/tasks/pages/task-archived/task-archived').then((m) => m.TaskArchived),
+          import('@features/tasks/pages/task-archived/task-archived').then((m) => m.TaskArchived),
       },
       {
         path: ':id',
         title: 'tasks.detail.title',
         loadComponent: () =>
-          import('./features/tasks/pages/task-detail/task-detail').then((m) => m.TaskDetail),
+          import('@features/tasks/pages/task-detail/task-detail').then((m) => m.TaskDetail),
       },
     ],
   },
@@ -40,6 +40,6 @@ export const routes: Routes = [
     path: '**',
     title: 'notFound.title',
     loadComponent: () =>
-      import('./features/tasks/pages/not-found/not-found').then((m) => m.NotFound),
+      import('@features/tasks/pages/not-found/not-found').then((m) => m.NotFound),
   },
 ];

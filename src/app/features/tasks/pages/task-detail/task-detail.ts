@@ -2,7 +2,17 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 /**
- * Detalhe da tarefa (`/tasks/:id`). Ganha ações por status na issue #15.
+ * Detalhe de uma tarefa.
+ *
+ * Por enquanto mostra só o título. Os dados da tarefa e as ações permitidas
+ * para cada status entram na issue #15.
+ *
+ * Carregada sob demanda pela rota `/tasks/:id` em `app.routes.ts`.
+ *
+ * @example
+ * ```html
+ * <a [routerLink]="['/tasks', task.id]">{{ task.title }}</a>
+ * ```
  */
 @Component({
   selector: 'app-task-detail',

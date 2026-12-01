@@ -104,6 +104,54 @@ angular-task-manager-web/
 - Um componente não precisa de arquivos de estilo próprios se Tailwind atender ao caso.
 - Evitar abstrações genéricas criadas antecipadamente; mova para `shared/` quando houver reutilização real.
 
+### Imports
+
+Use os aliases do `tsconfig.json` em vez de caminhos relativos que sobem pastas (`../`):
+
+| Alias | Pasta |
+|---|---|
+| `@core/*` | `src/app/core/*` |
+| `@shared/*` | `src/app/shared/*` |
+| `@layout/*` | `src/app/layout/*` |
+| `@features/*` | `src/app/features/*` |
+| `@environments/*` | `src/environments/*` |
+
+```ts
+import { LanguageService } from '@core/i18n/language.service';
+import { TaskApi } from '@features/tasks/data-access/task-api';
+```
+
+`./` só para arquivos da mesma pasta, como o componente importando o próprio `.spec` ou um vizinho direto.
+
+### JSDoc
+
+JSDoc só em componentes e em `environments`. O restante do código não leva comentários.
+
+- **Componente:** uma frase dizendo o que é, um parágrafo com o comportamento que não é óbvio pelo template (quando aparece, de onde vêm os dados, o que muda por estado) e um `@example` com o uso real.
+- **`input()` e `output()`:** um `/** */` de uma linha em cada um, com `@default` quando houver valor padrão.
+- **`environments`:** um `/** */` por chave, dizendo o que ela controla.
+
+```ts
+/**
+ * Badge com o status de uma tarefa.
+ *
+ * Cada status tem cor, texto e ícone próprios, para que a cor nunca seja a
+ * única informação. Tarefas arquivadas mostram o badge "Arquivada" ao lado.
+ *
+ * @example
+ * ```html
+ * <app-task-status-badge [status]="task.status" [archived]="task.isArchived" />
+ * ```
+ */
+@Component({ selector: 'app-task-status-badge' /* ... */ })
+export class TaskStatusBadge {
+  /** Status vindo da API. */
+  readonly status = input.required<TaskStatus>();
+  /** Mostra também o badge "Arquivada". @default false */
+  readonly archived = input(false);
+}
+```
+
 ## Como uma funcionalidade se conecta
 
 ```text
