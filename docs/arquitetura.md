@@ -10,10 +10,12 @@ angular-task-manager-web/
 │       └── release.yml
 ├── docs/
 ├── public/
+│   └── i18n/            pt-BR.json · en.json · es.json
 ├── src/
 │   ├── app/
 │   │   ├── core/
 │   │   │   ├── config/
+│   │   │   ├── i18n/
 │   │   │   └── interceptors/
 │   │   │       ├── error.interceptor.ts
 │   │   │       └── error.interceptor.spec.ts
@@ -172,6 +174,7 @@ TaskList (página)
 ## Padrões de implementação
 
 - Componentes standalone, sem NgModules nas novas features.
+- Nenhum texto fixo em template ou TypeScript: tudo passa por chave do Transloco, com tradução em `pt-BR`, `en` e `es` (ver [i18n](i18n.md)).
 - `HttpClient` só dentro de `data-access/` (`TaskApi`), nunca direto em componente visual.
 - Signals para estado local simples (filtros, seleção, loading); RxJS para fluxos HTTP e composição assíncrona.
 - Reactive Forms tipados para criar e editar; a API continua validando as regras.
