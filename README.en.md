@@ -10,9 +10,9 @@
 
 ## About
 
-Angular front end of Task Manager, consuming the [ASP.NET Core API](https://github.com/aqu1no1/dotnet-task-manager-api). Users see a task summary on the home page, filter and search the list, create and edit tasks, move them through the status lifecycle and archive completed ones. Business rules live in the API; the interface validates fields for quick feedback and shows `400`, `404` and `409` errors without losing what was typed.
+Angular front end of Task Manager, consuming the [ASP.NET Core API](https://github.com/aqu1no1/dotnet-task-manager-api). The interface is in Portuguese, English and Spanish, switching language on the fly. Users see a task summary on the home page, filter and search the list, create and edit tasks, move them through the status lifecycle and archive completed ones. Business rules live in the API; the interface validates fields for quick feedback and shows `400`, `404` and `409` errors without losing what was typed.
 
-**Stack:** `Angular` · `TypeScript` · `Tailwind CSS` · `RxJS` · `Signals` · `Reactive Forms` · `Vitest` · `Playwright` · `Oxlint` · `Oxfmt` · `PNPM` · `Docker`
+**Stack:** `Angular` · `TypeScript` · `Tailwind CSS` · `RxJS` · `Signals` · `Reactive Forms` · `Transloco` · `Vitest` · `Playwright` · `Oxlint` · `Oxfmt` · `PNPM` · `Docker`
 
 > **Status:** documentation and decisions are ready; the Angular code is still to be written, following the [roadmap](docs/roadmap.md) (pt-BR).
 
@@ -37,6 +37,7 @@ The pages in `docs/` are in Portuguese.
 | --- | --- |
 | [Stack](docs/stack.md) | Technologies, the role of each one and what was left out |
 | [Architecture](docs/arquitetura.md) | Feature-based folder structure, responsibilities and conventions |
+| [i18n](docs/i18n.md) | Transloco, `pt-BR`, `en` and `es`, keys and translated errors |
 | [Configuration](docs/configuracao.md) | Environment, API proxy and the HTTP contract used |
 | [Tests and commands](docs/testes.md) | Vitest, Playwright, recommended cases and scripts |
 | [CI and releases](docs/CI.md) | Pipeline, Docker, CHANGELOG and manual release |
