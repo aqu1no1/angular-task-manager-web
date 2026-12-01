@@ -19,6 +19,17 @@
       {
         "allowWithDecorator": true
       }
+    ],
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["../*", "../**"],
+            "message": "Use os aliases do tsconfig (@core, @shared, @layout, @features, @environments) em vez de ../"
+          }
+        ]
+      }
     ]
   },
   "ignorePatterns": ["dist/**", ".angular/**", "coverage/**"]
