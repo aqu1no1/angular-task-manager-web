@@ -13,7 +13,7 @@ As telas seguem o [design do Task Manager](https://github.com/aqu1no1/designs/tr
 | `/tasks/archived` | `05-arquivadas.html` | `task-archived` | `GET /api/tasks?archived=true&sort=CompletedAt&search=`, `POST /api/tasks/{id}/unarchive` |
 | qualquer outra | `06-estados.html` (404) | `not-found` | — |
 
-O `layout/app-shell` tem a barra lateral (drawer recolhido que abre no hover ou no foco) com Início, Tarefas, Arquivadas e Nova tarefa, e os contadores vindos de `GET /api/tasks/summary`.
+O `layout/app-shell` tem a barra lateral (drawer recolhido que abre no hover ou no foco) com Início, Tarefas, Arquivadas e Nova tarefa, e os contadores vindos de `GET /api/tasks/summary`. No rodapé do drawer fica o seletor de idioma (🇧🇷 pt-BR · 🇺🇸 en · 🇪🇸 es), que ainda não está no design.
 
 ## Navegação
 

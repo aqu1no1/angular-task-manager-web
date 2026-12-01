@@ -10,6 +10,7 @@ Angular + TypeScript
 ├── RxJS
 ├── Signals
 ├── Reactive Forms
+├── Transloco (i18n: pt-BR, en, es)
 ├── Oxlint
 ├── Oxfmt
 ├── Vitest
@@ -29,6 +30,7 @@ Angular + TypeScript
 | RxJS | `Observable`s e composição de fluxos assíncronos, especialmente HTTP. |
 | Signals | Estado reativo local, como filtros, seleção e carregamento. |
 | Reactive Forms | Formulários tipados, validações e estado dos campos. |
+| Transloco | Tradução em runtime para `pt-BR` (padrão), `en` e `es`, com troca de idioma sem recarregar. Detalhes em [i18n](i18n.md). |
 | Oxlint | Verificações estáticas de código JS/TS. |
 | Oxfmt | Formatação padronizada de arquivos. |
 | Vitest | Testes unitários, de componentes e serviços. |
@@ -42,6 +44,7 @@ Angular + TypeScript
 - **Não** usar Angular Material ou PrimeNG: componentes de UI serão criados com Angular + Tailwind.
 - **Não** usar Axios: preferir `HttpClient`, que integra com DI, interceptors e testes HTTP do Angular.
 - **Não** adicionar NgRx agora: usar Signals para estado local; considerar outra solução apenas se houver demanda real.
+- **Não** usar o i18n nativo (`@angular/localize`): ele gera um build por idioma e exige reload para trocar; o Transloco troca na hora com um build só.
 - **Não** misturar frontend e backend no mesmo repositório: `angular-task-manager-web` e `dotnet-task-manager-api` são independentes.
 
 ## Observações técnicas

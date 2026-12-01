@@ -48,6 +48,8 @@
 - [ ] Estados `loading`, `empty`, `error` e `success` tratados; nada de sucesso antes da resposta HTTP
 - [ ] Erros `400`, `404` e `409` da API mostrados sem perder o que foi digitado
 - [ ] Estilo com Tailwind e os tokens do design; SCSS só quando o Tailwind não resolver
+- [ ] Nenhum texto fixo: tudo passa por chave do Transloco, com tradução em `pt-BR`, `en` e `es`
+- [ ] Datas e números formatados pelo idioma ativo, não pelo `LOCALE_ID`
 - [ ] Sem `console.log` ou código comentado desnecessário
 
 ### Qualidade
