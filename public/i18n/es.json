@@ -24,7 +24,9 @@
     "tasks": "Tareas",
     "archived": "Archivadas",
     "newTask": "Nueva tarea",
-    "language": "Idioma"
+    "language": "Idioma",
+    "main": "Principal",
+    "languageCurrent": "Idioma: {name}"
   },
   "language": {
     "pt-BR": "Português (Brasil)",
@@ -198,6 +200,8 @@
     }
   },
   "notFound": {
-    "title": "Página no encontrada"
+    "title": "Página no encontrada",
+    "text": "La dirección no corresponde a ninguna página. Revisa el enlace o vuelve a la lista.",
+    "back": "Volver a tareas"
   }
 }

@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+
+import { AppShell } from '@layout/app-shell/app-shell';
 
 /**
  * Componente raiz da aplicação, inicializado por `bootstrapApplication` em `main.ts`.
  *
- * Por enquanto só hospeda o `router-outlet`. O layout com o menu lateral e a
- * região de toasts entra no `app-shell`, na issue #9.
+ * Só hospeda o `app-shell`, que monta o menu lateral, a página da rota e a
+ * região de toasts.
  *
  * @example
  * ```html
@@ -16,8 +17,8 @@ import { RouterOutlet } from '@angular/router';
  */
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  template: '<router-outlet />',
+  imports: [AppShell],
+  template: '<app-shell />',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {}

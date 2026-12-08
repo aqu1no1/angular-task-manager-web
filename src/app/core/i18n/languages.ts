@@ -15,3 +15,16 @@ export function matchLanguage(tag: string): Language | null {
   if (base === 'es') return 'es';
   return null;
 }
+
+export interface LanguageOption {
+  code: Language;
+  flag: string;
+  name: string;
+  label: string;
+}
+
+export const LANGUAGE_OPTIONS: readonly LanguageOption[] = [
+  { code: 'pt-BR', flag: '🇧🇷', name: 'Português', label: 'PT-BR' },
+  { code: 'en', flag: '🇺🇸', name: 'English', label: 'EN' },
+  { code: 'es', flag: '🇪🇸', name: 'Español', label: 'ES' },
+];
