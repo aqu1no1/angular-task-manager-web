@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 import { NavDrawer } from '@layout/sidebar/nav-drawer/nav-drawer';
+import { ToastRegion } from '@shared/ui/toast/toast-region';
 
 /**
  * Layout da aplicação: menu lateral à esquerda, página da rota ao lado e a
@@ -18,17 +19,14 @@ import { NavDrawer } from '@layout/sidebar/nav-drawer/nav-drawer';
  */
 @Component({
   selector: 'app-shell',
-  imports: [NavDrawer, RouterOutlet],
+  imports: [NavDrawer, RouterOutlet, ToastRegion],
   host: { class: 'flex min-h-dvh bg-canvas text-ink' },
   template: `
     <app-nav-drawer />
     <div class="min-w-0 flex-1">
       <router-outlet />
     </div>
-    <div
-      data-testid="toast-region"
-      class="pointer-events-none fixed right-6 bottom-6 z-50 flex w-full max-w-110 flex-col gap-3"
-    ></div>
+    <app-toast-region />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
