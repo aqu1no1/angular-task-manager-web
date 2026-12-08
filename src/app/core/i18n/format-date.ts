@@ -1,6 +1,6 @@
 import { Language } from './languages';
 
-export type DateFormat = 'date' | 'dateTime';
+export type DateFormat = 'date' | 'dayMonth' | 'dateTime';
 
 export function formatDate(
   value: string | Date,
@@ -17,11 +17,11 @@ export function formatDate(
     parts.find((p) => p.type === type)?.value ?? '';
   const month = part('month').replace('.', '');
 
-  const day =
-    lang === 'en'
-      ? `${month} ${part('day')}, ${part('year')}`
-      : `${part('day')} ${month.toLowerCase()} ${part('year')}`;
+  const dayMonth =
+    lang === 'en' ? `${month} ${part('day')}` : `${part('day')} ${month.toLowerCase()}`;
+  if (format === 'dayMonth') return dayMonth;
 
+  const day = lang === 'en' ? `${dayMonth}, ${part('year')}` : `${dayMonth} ${part('year')}`;
   if (format === 'date') return day;
 
   const time = new Intl.DateTimeFormat(lang, { hour: 'numeric', minute: '2-digit' }).format(date);

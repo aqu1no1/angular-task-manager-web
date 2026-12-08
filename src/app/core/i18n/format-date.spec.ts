@@ -19,6 +19,14 @@ describe('formatDate', () => {
     expect(formatDate(date, lang, 'dateTime')).toMatch(expected);
   });
 
+  it.each([
+    ['pt-BR', '28 out'],
+    ['en', 'Oct 28'],
+    ['es', '28 oct'],
+  ] as const)('mostra dia e mês sem o ano em %s', (lang, expected) => {
+    expect(formatDate(date, lang, 'dayMonth')).toBe(expected);
+  });
+
   it('aceita texto ISO 8601', () => {
     expect(formatDate(date.toISOString(), 'pt-BR')).toBe('28 out 2026');
   });
