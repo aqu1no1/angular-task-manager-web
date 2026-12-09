@@ -69,13 +69,14 @@ async function setup(url = '/tasks') {
   const http = TestBed.inject(HttpTestingController);
   const router = TestBed.inject(Router);
 
-  const render = () => {
+  const render = async () => {
+    await new Promise((resolve) => setTimeout(resolve));
     TestBed.tick();
     harness.detectChanges();
   };
   const element = () => harness.routeNativeElement as HTMLElement;
-  const listRequest = () => {
-    render();
+  const listRequest = async () => {
+    await render();
     return http.expectOne((request) => request.url === '/api/tasks');
   };
   const flushSummary = () => {
@@ -95,7 +96,7 @@ describe('TaskList', () => {
       '/tasks?status=Pending&priority=High&search=docker&overdue=true&sort=DueDate&page=2',
     );
 
-    expect(listRequest().request.urlWithParams).toBe(
+    expect((await listRequest()).request.urlWithParams).toBe(
       '/api/tasks?page=2&pageSize=8&status=Pending&priority=High&search=docker&overdue=true&sort=DueDate',
     );
   });
@@ -103,7 +104,7 @@ describe('TaskList', () => {
   it('mostra esqueleto enquanto carrega', async () => {
     const { listRequest, element } = await setup();
 
-    listRequest();
+    await listRequest();
 
     expect(element().querySelectorAll('[data-testid="skeleton-row"]')).toHaveLength(4);
     expect(element().querySelector('#task-results')?.getAttribute('aria-busy')).toBe('true');
@@ -112,9 +113,9 @@ describe('TaskList', () => {
   it('mostra as tarefas, o total do resumo e o intervalo', async () => {
     const { listRequest, flushSummary, render, element, text } = await setup();
 
-    listRequest().flush(page([task('a'), task('b', { status: 'InProgress' })], 1, 10));
+    (await listRequest()).flush(page([task('a'), task('b', { status: 'InProgress' })], 1, 10));
     flushSummary();
-    render();
+    await render();
 
     expect(element().querySelectorAll('app-task-row')).toHaveLength(2);
     expect(element().querySelector('app-task-row a')?.getAttribute('href')).toBe('/tasks/a');
@@ -125,8 +126,8 @@ describe('TaskList', () => {
 
   it('mudar um filtro grava na URL e volta para a página 1', async () => {
     const { listRequest, render, element, router, navigation } = await setup('/tasks?page=3');
-    listRequest().flush(page([task('a')], 3, 17));
-    render();
+    (await listRequest()).flush(page([task('a')], 3, 17));
+    await render();
 
     const done = navigation();
     const tab = Array.from(element().querySelectorAll<HTMLButtonElement>('[role="tab"]')).find(
@@ -136,7 +137,7 @@ describe('TaskList', () => {
     await done;
 
     expect(router.url).toBe('/tasks?status=Completed');
-    expect(listRequest().request.urlWithParams).toBe(
+    expect((await listRequest()).request.urlWithParams).toBe(
       '/api/tasks?page=1&pageSize=8&status=Completed&sort=Newest',
     );
   });
@@ -144,8 +145,8 @@ describe('TaskList', () => {
   it('a paginação grava a página na URL mantendo os filtros', async () => {
     const { listRequest, render, element, router, navigation } =
       await setup('/tasks?priority=High');
-    listRequest().flush(page([task('a')], 1, 20));
-    render();
+    (await listRequest()).flush(page([task('a')], 1, 20));
+    await render();
 
     const done = navigation();
     (element().querySelector('button[aria-label="Página 2"]') as HTMLButtonElement).click();
@@ -157,8 +158,8 @@ describe('TaskList', () => {
   it('sem tarefas convida a criar a primeira', async () => {
     const { listRequest, render, text, element } = await setup();
 
-    listRequest().flush(page([]));
-    render();
+    (await listRequest()).flush(page([]));
+    await render();
 
     expect(text('app-empty-state h2')).toBe('Nenhuma tarefa ainda');
     expect(element().querySelector('app-empty-state a')?.getAttribute('href')).toBe('/tasks/new');
@@ -168,8 +169,8 @@ describe('TaskList', () => {
     const { listRequest, render, text, element, router, navigation } = await setup(
       '/tasks?search=docker&priority=High&sort=DueDate',
     );
-    listRequest().flush(page([]));
-    render();
+    (await listRequest()).flush(page([]));
+    await render();
 
     expect(text('app-empty-state h2')).toBe('Nenhuma tarefa encontrada');
 
@@ -186,15 +187,15 @@ describe('TaskList', () => {
   it('se a API falha mostra o erro e tenta de novo', async () => {
     const { listRequest, render, text, element } = await setup();
 
-    listRequest().error(new ProgressEvent('error'));
-    render();
+    (await listRequest()).error(new ProgressEvent('error'));
+    await render();
 
     expect(element().querySelector('app-empty-state')?.getAttribute('role')).toBe('alert');
     expect(text('app-empty-state h2')).toBe('Não foi possível carregar as tarefas');
 
     (element().querySelector('app-empty-state button') as HTMLButtonElement).click();
-    listRequest().flush(page([task('a')]));
-    render();
+    (await listRequest()).flush(page([task('a')]));
+    await render();
 
     expect(element().querySelectorAll('app-task-row')).toHaveLength(1);
   });
