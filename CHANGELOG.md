@@ -13,5 +13,7 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 - Aplicação Angular com as rotas `/`, `/tasks`, `/tasks/new`, `/tasks/archived`, `/tasks/:id` e página 404, ainda sem conteúdo, com as cores, fontes e ícone do design 1.2.0.
 - Decisão de i18n com Transloco em `pt-BR`, `en` e `es`, documentada em `docs/i18n.md`.
 - Interface em português (Brasil), inglês e espanhol, com o idioma do navegador escolhido na primeira visita e títulos das abas traduzidos.
+- Menu lateral recolhido que abre ao passar o mouse ou com o foco do teclado, com Início, Tarefas, Arquivadas, Nova tarefa e o seletor de idioma, que troca os textos na hora e guarda a escolha.
+- Página 404 com o link de volta para as tarefas.
 
 [unreleased]: https://github.com/aqu1no1/angular-task-manager-web/commits/main

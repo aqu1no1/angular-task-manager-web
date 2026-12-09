@@ -24,7 +24,9 @@
     "tasks": "Tasks",
     "archived": "Archived",
     "newTask": "New task",
-    "language": "Language"
+    "language": "Language",
+    "main": "Main",
+    "languageCurrent": "Language: {name}"
   },
   "language": {
     "pt-BR": "Português (Brasil)",
@@ -198,6 +200,8 @@
     }
   },
   "notFound": {
-    "title": "Page not found"
+    "title": "Page not found",
+    "text": "This address does not match any page. Check the link or go back to the list.",
+    "back": "Back to tasks"
   }
 }
