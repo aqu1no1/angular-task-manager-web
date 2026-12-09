@@ -156,7 +156,6 @@ export class MenuItem {
   protected readonly menu = inject(Menu);
   readonly element = inject<ElementRef<HTMLButtonElement>>(ElementRef).nativeElement;
 
-  /** `danger` pinta a opção de vermelho, para cancelar e excluir. @default 'default' */
   readonly tone = input<keyof typeof ITEM_TONES>('default');
 
   protected readonly classes = computed(
