@@ -11,12 +11,14 @@
       "undo": "Desfazer",
       "retry": "Tentar novamente",
       "clearFilters": "Limpar filtros",
-      "moreActions": "Mais ações"
+      "moreActions": "Mais ações",
+      "close": "Fechar"
     },
     "optional": "opcional",
     "saving": "Salvando…",
     "noDueDate": "Sem prazo",
-    "sentInUtc": "Enviado em UTC:"
+    "sentInUtc": "Enviado em UTC:",
+    "notifications": "Notificações"
   },
   "nav": {
     "menu": "Menu",
