@@ -2,6 +2,9 @@ import { Task, TaskStatus } from '@features/tasks/models/task';
 
 export type TaskAction = 'start' | 'complete' | 'archive' | 'unarchive';
 
+export type TaskCommand = TaskAction | 'cancel' | 'delete';
+export type TaskMenuOption = 'complete' | 'cancel' | 'delete' | 'edit' | 'open';
+
 export const TRANSITIONS: Readonly<Record<TaskStatus, readonly TaskStatus[]>> = {
   Pending: ['InProgress', 'Completed', 'Cancelled'],
   InProgress: ['Completed', 'Cancelled'],
@@ -46,5 +49,21 @@ export function primaryAction(task: TaskState): TaskAction | null {
       return 'archive';
     case 'Cancelled':
       return null;
+  }
+}
+
+export function menuGroups(task: TaskState): readonly (readonly TaskMenuOption[])[] {
+  if (task.isArchived) return [['open']];
+  switch (task.status) {
+    case 'Pending':
+      return [
+        ['complete', 'edit'],
+        ['cancel', 'delete'],
+      ];
+    case 'InProgress':
+      return [['cancel', 'edit'], ['delete']];
+    case 'Completed':
+    case 'Cancelled':
+      return [['open'], ['delete']];
   }
 }
