@@ -18,7 +18,13 @@
     "saving": "Salvando…",
     "noDueDate": "Sem prazo",
     "sentInUtc": "Enviado em UTC:",
-    "notifications": "Notificações"
+    "notifications": "Notificações",
+    "pagination": {
+      "label": "Paginação",
+      "previous": "Página anterior",
+      "next": "Próxima página",
+      "page": "Página {page}"
+    }
   },
   "nav": {
     "menu": "Menu",
@@ -108,7 +114,11 @@
       "emptyTitle": "Nenhuma tarefa encontrada",
       "emptyText": "Ajuste os filtros ou crie uma tarefa.",
       "loadErrorTitle": "Não foi possível carregar as tarefas",
-      "loadErrorText": "A API não respondeu. Confira se ela está em execução e tente novamente."
+      "loadErrorText": "A API não respondeu. Confira se ela está em execução e tente novamente.",
+      "tabsLabel": "Filtrar por status",
+      "searchLabel": "Buscar tarefas",
+      "tableLabel": "Lista de tarefas",
+      "loading": "Carregando tarefas"
     },
     "new": {
       "title": "Nova tarefa",
@@ -169,6 +179,9 @@
       "archived": "Tarefa arquivada",
       "unarchived": "“{title}” voltou para a lista",
       "deleted": "Tarefa excluída"
+    },
+    "dueDate": {
+      "overdue": "{date} · atrasada"
     }
   },
   "validation": {

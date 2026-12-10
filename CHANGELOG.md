@@ -15,5 +15,7 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 - Interface em português (Brasil), inglês e espanhol, com o idioma do navegador escolhido na primeira visita e títulos das abas traduzidos.
 - Menu lateral recolhido que abre ao passar o mouse ou com o foco do teclado, com Início, Tarefas, Arquivadas, Nova tarefa e o seletor de idioma, que troca os textos na hora e guarda a escolha.
 - Página 404 com o link de volta para as tarefas.
+- Lista de tarefas em `/tasks` com abas por status e contadores, busca, filtro de prioridade, "Somente atrasadas", ordenação e paginação. Os filtros ficam na URL, então recarregar ou compartilhar o link mantém a mesma visão.
+- Estados de carregando, sem tarefas, sem resultado e erro com "Tentar novamente" na lista, e contadores de tarefas e arquivadas no menu lateral.
 
 [unreleased]: https://github.com/aqu1no1/angular-task-manager-web/commits/main
