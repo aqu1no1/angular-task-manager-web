@@ -34,6 +34,7 @@ export const routes: Routes = [
       {
         path: ':id',
         title: 'tasks.detail.title',
+        canDeactivate: [unsavedChangesGuard],
         loadComponent: () =>
           import('@features/tasks/pages/task-detail/task-detail').then((m) => m.TaskDetail),
       },

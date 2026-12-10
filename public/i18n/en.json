@@ -205,10 +205,14 @@
       "started": "Task started",
       "completed": "Task completed",
       "cancelled": "Task cancelled",
-      "actionFailed": "The action could not be completed"
+      "actionFailed": "The action could not be completed",
+      "saved": "Changes saved"
     },
     "dueDate": {
       "overdue": "{date} · overdue"
+    },
+    "edit": {
+      "title": "Edit task"
     }
   },
   "validation": {
