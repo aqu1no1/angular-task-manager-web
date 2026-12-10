@@ -131,7 +131,10 @@
       "description": "Description",
       "priority": "Priority",
       "dueDate": "Due date",
-      "statusHint": "The status changes through the task actions, not here."
+      "statusHint": "The status changes through the task actions, not here.",
+      "descriptionPlaceholder": "Task details",
+      "saveFailed": "Could not save",
+      "saveFailedTitle": "Could not save."
     },
     "lifecycle": {
       "title": "Lifecycle",
@@ -139,7 +142,8 @@
       "current": "Current step and possible next transitions.",
       "finalStates": "Completed and Cancelled are final states.",
       "onlyCompletedArchive": "Only completed tasks can be archived.",
-      "serverDate": "The completion date is recorded by the server."
+      "serverDate": "The completion date is recorded by the server.",
+      "pendingOrInProgress": "Pending or in progress"
     },
     "detail": {
       "title": "Task",
@@ -199,6 +203,10 @@
     },
     "priority": {
       "required": "Choose a priority."
+    },
+    "dueDate": {
+      "incomplete": "Fill in the date and time, or clear the field.",
+      "invalid": "The due date is not a valid date."
     }
   },
   "errors": {

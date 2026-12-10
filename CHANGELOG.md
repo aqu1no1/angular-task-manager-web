@@ -18,5 +18,6 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 - Lista de tarefas em `/tasks` com abas por status e contadores, busca, filtro de prioridade, "Somente atrasadas", ordenação e paginação. Os filtros ficam na URL, então recarregar ou compartilhar o link mantém a mesma visão.
 - Estados de carregando, sem tarefas, sem resultado e erro com "Tentar novamente" na lista, e contadores de tarefas e arquivadas no menu lateral.
 - Ações em cada linha da lista: Iniciar, Concluir ou Arquivar direto na linha e o menu "Mais ações" com o que o status permite. Cancelar e excluir pedem confirmação, e arquivar pode ser desfeito pelo aviso.
+- Criação de tarefa em `/tasks/new` com título, descrição, prioridade e prazo no horário local, erros em cada campo, painel do ciclo de vida e confirmação antes de sair sem salvar.
 
 [unreleased]: https://github.com/aqu1no1/angular-task-manager-web/commits/main

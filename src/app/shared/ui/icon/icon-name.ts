@@ -12,6 +12,7 @@ export const ICON_NAMES = [
   'alert',
   'info',
   'arrow-left',
+  'arrow-right',
   'more',
   'lock',
   'retry',
