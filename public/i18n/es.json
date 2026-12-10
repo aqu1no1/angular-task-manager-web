@@ -75,7 +75,8 @@
       "subtitle": "Vamos a lo que importa hoy.",
       "quickCreate": {
         "placeholder": "Título de la nueva tarea",
-        "submit": "Crear"
+        "submit": "Crear",
+        "label": "Crear tarea rápida"
       },
       "overview": "Resumen",
       "overviewCompleted": "{completed} de {total} tareas activas completadas",
@@ -85,7 +86,15 @@
       "seeAll": "Ver todas",
       "lastCompleted": "Completada por última vez:",
       "emptyTitle": "Aún no hay tareas",
-      "emptyText": "Crea la primera tarea para ver aquí el resumen, los vencimientos y lo que requiere atención."
+      "emptyText": "Crea la primera tarea para ver aquí el resumen, los vencimientos y lo que requiere atención.",
+      "start": "¿Empezamos?",
+      "loading": "Cargando resumen",
+      "summaryErrorTitle": "No se pudo cargar el resumen",
+      "blockError": "No se pudo cargar esta sección.",
+      "attentionEmpty": "Ninguna tarea atrasada.",
+      "upcomingEmpty": "Ningún vencimiento próximo.",
+      "overdue": "Atrasadas",
+      "overviewCancelled": "{count, plural, one {# cancelada} other {# canceladas}}"
     },
     "list": {
       "title": "Tareas",

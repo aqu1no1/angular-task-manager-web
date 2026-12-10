@@ -22,5 +22,6 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 - Detalhe em `/tasks/:id` com descrição, datas, etapas do ciclo de vida e só as ações que o status permite. Tarefas arquivadas ficam somente leitura, e um endereço sem tarefa mostra "Tarefa não encontrada".
 - Edição da tarefa em um modal, pelo detalhe ou pelo menu da lista. Se a API recusar, o que foi digitado continua no formulário, e fechar com alterações pede confirmação.
 - Tarefas arquivadas em `/tasks/archived`, da concluída mais recente para a mais antiga, com busca, paginação e Desarquivar.
+- Início com saudação pelo horário, criação rápida, totais por status, visão geral, tarefas atrasadas, próximos prazos e a última concluída com Arquivar. Cada bloco carrega sozinho, então a falha de um não afeta os outros.
 
 [unreleased]: https://github.com/aqu1no1/angular-task-manager-web/commits/main
