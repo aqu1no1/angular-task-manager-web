@@ -10,6 +10,7 @@ import { TaskApi } from '@features/tasks/data-access/task-api';
 import { TaskSave } from '@features/tasks/data-access/task-save';
 import { CanLeave } from '@features/tasks/guards/unsaved-changes.guard';
 import { CreateTaskRequest } from '@features/tasks/models/task-requests';
+import { Breadcrumb } from '@shared/ui/breadcrumb/breadcrumb';
 
 /**
  * Tela de criação de tarefa, com o formulário e o painel do ciclo de vida.
@@ -28,12 +29,16 @@ import { CreateTaskRequest } from '@features/tasks/models/task-requests';
  */
 @Component({
   selector: 'app-task-new',
-  imports: [DiscardChanges, TaskForm, TaskLifecycleHelp, TranslocoPipe],
+  imports: [Breadcrumb, DiscardChanges, TaskForm, TaskLifecycleHelp, TranslocoPipe],
   providers: [TaskSave],
   host: { '(window:beforeunload)': 'onBeforeUnload($event)' },
   template: `
     <main class="mx-auto flex max-w-6xl flex-col gap-7 px-6 pt-10 pb-12 sm:px-12">
       <header class="flex flex-col gap-3">
+        <app-breadcrumb
+          [parents]="[{ label: 'nav.tasks' | transloco, link: '/tasks' }]"
+          [current]="'tasks.new.title' | transloco"
+        />
         <h1 class="text-display tracking-[-0.02em]">{{ 'tasks.new.title' | transloco }}</h1>
         <p class="text-ink-muted">{{ 'tasks.new.subtitle' | transloco }}</p>
       </header>

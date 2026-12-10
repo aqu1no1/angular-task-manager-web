@@ -24,7 +24,9 @@
       "previous": "Página anterior",
       "next": "Página siguiente",
       "page": "Página {page}"
-    }
+    },
+    "yes": "Sí",
+    "no": "No"
   },
   "nav": {
     "menu": "Menú",
@@ -34,7 +36,8 @@
     "newTask": "Nueva tarea",
     "language": "Idioma",
     "main": "Principal",
-    "languageCurrent": "Idioma: {name}"
+    "languageCurrent": "Idioma: {name}",
+    "breadcrumb": "Ruta de navegación"
   },
   "language": {
     "pt-BR": "Português (Brasil)",
@@ -143,7 +146,16 @@
       "finalStates": "Completada y Cancelada son estados finales.",
       "onlyCompletedArchive": "Solo se pueden archivar las tareas completadas.",
       "serverDate": "La fecha de finalización la registra el servidor.",
-      "pendingOrInProgress": "Pendiente o en curso"
+      "pendingOrInProgress": "Pendiente o en curso",
+      "currentCreatedAt": "Etapa actual · creada el {date}",
+      "createdAt": "Creada el {date}",
+      "completedAt": "Completada el {date}",
+      "currentStep": "Etapa actual",
+      "optional": "Opcional",
+      "final": "final",
+      "finalState": "Estado final",
+      "serverDefined": "Fecha definida por el servidor",
+      "archiveLater": "Archivar estará disponible cuando la tarea esté completada."
     },
     "detail": {
       "title": "Tarea",
@@ -155,7 +167,13 @@
       "completedAt": "Completada",
       "archived": "Archivada",
       "readOnly": "Solo lectura. Las tareas archivadas no se pueden editar, cambiar de estado ni eliminar.",
-      "cancelledFinal": "Cancelada es un estado final: solo se puede eliminar."
+      "cancelledFinal": "Cancelada es un estado final: solo se puede eliminar.",
+      "loading": "Cargando tarea",
+      "notFoundTitle": "Tarea no encontrada",
+      "loadErrorTitle": "No se pudo cargar la tarea",
+      "dueAt": "Vence {date}",
+      "noDescription": "Sin descripción",
+      "completedFinal": "Una tarea completada no se puede editar ni cambiar de estado. Archívala para quitarla de la lista principal."
     },
     "archived": {
       "title": "Archivadas",
