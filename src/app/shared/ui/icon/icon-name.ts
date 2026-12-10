@@ -18,6 +18,8 @@ export const ICON_NAMES = [
   'home',
   'globe',
   'clock',
+  'chevron-left',
+  'chevron-right',
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

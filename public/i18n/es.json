@@ -11,12 +11,20 @@
       "undo": "Deshacer",
       "retry": "Reintentar",
       "clearFilters": "Limpiar filtros",
-      "moreActions": "Más acciones"
+      "moreActions": "Más acciones",
+      "close": "Cerrar"
     },
     "optional": "opcional",
     "saving": "Guardando…",
     "noDueDate": "Sin fecha límite",
-    "sentInUtc": "Enviado en UTC:"
+    "sentInUtc": "Enviado en UTC:",
+    "notifications": "Notificaciones",
+    "pagination": {
+      "label": "Paginación",
+      "previous": "Página anterior",
+      "next": "Página siguiente",
+      "page": "Página {page}"
+    }
   },
   "nav": {
     "menu": "Menú",
@@ -106,7 +114,11 @@
       "emptyTitle": "No se encontraron tareas",
       "emptyText": "Ajusta los filtros o crea una tarea.",
       "loadErrorTitle": "No se pudieron cargar las tareas",
-      "loadErrorText": "La API no respondió. Comprueba que esté en ejecución e inténtalo de nuevo."
+      "loadErrorText": "La API no respondió. Comprueba que esté en ejecución e inténtalo de nuevo.",
+      "tabsLabel": "Filtrar por estado",
+      "searchLabel": "Buscar tareas",
+      "tableLabel": "Lista de tareas",
+      "loading": "Cargando tareas"
     },
     "new": {
       "title": "Nueva tarea",
@@ -167,6 +179,9 @@
       "archived": "Tarea archivada",
       "unarchived": "“{title}” volvió a la lista",
       "deleted": "Tarea eliminada"
+    },
+    "dueDate": {
+      "overdue": "{date} · atrasada"
     }
   },
   "validation": {

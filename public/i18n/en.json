@@ -11,12 +11,20 @@
       "undo": "Undo",
       "retry": "Try again",
       "clearFilters": "Clear filters",
-      "moreActions": "More actions"
+      "moreActions": "More actions",
+      "close": "Close"
     },
     "optional": "optional",
     "saving": "Saving…",
     "noDueDate": "No due date",
-    "sentInUtc": "Sent in UTC:"
+    "sentInUtc": "Sent in UTC:",
+    "notifications": "Notifications",
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {page}"
+    }
   },
   "nav": {
     "menu": "Menu",
@@ -106,7 +114,11 @@
       "emptyTitle": "No tasks found",
       "emptyText": "Adjust the filters or create a task.",
       "loadErrorTitle": "Could not load the tasks",
-      "loadErrorText": "The API did not respond. Check that it is running and try again."
+      "loadErrorText": "The API did not respond. Check that it is running and try again.",
+      "tabsLabel": "Filter by status",
+      "searchLabel": "Search tasks",
+      "tableLabel": "Task list",
+      "loading": "Loading tasks"
     },
     "new": {
       "title": "New task",
@@ -167,6 +179,9 @@
       "archived": "Task archived",
       "unarchived": "“{title}” is back in the list",
       "deleted": "Task deleted"
+    },
+    "dueDate": {
+      "overdue": "{date} · overdue"
     }
   },
   "validation": {

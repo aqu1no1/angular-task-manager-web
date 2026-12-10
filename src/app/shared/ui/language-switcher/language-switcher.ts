@@ -14,6 +14,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { LanguageService } from '@core/i18n/language.service';
 import { LANGUAGE_OPTIONS, Language } from '@core/i18n/languages';
 import { Icon } from '@shared/ui/icon/icon';
+import { moveMenuFocus } from '@shared/ui/menu/menu-keys';
 
 /**
  * Seletor de idioma do rodapé do menu lateral, com bandeira, nome e código.
@@ -118,33 +119,18 @@ export class LanguageSwitcher {
   }
 
   protected onMenuKeydown(event: KeyboardEvent): void {
-    const items = this.items().map((item) => item.nativeElement);
-    const index = items.indexOf(event.target as HTMLButtonElement);
-
-    switch (event.key) {
-      case 'ArrowDown':
-        event.preventDefault();
-        items[(index + 1) % items.length]?.focus();
-        break;
-      case 'ArrowUp':
-        event.preventDefault();
-        items[(index - 1 + items.length) % items.length]?.focus();
-        break;
-      case 'Home':
-        event.preventDefault();
-        items[0]?.focus();
-        break;
-      case 'End':
-        event.preventDefault();
-        items[items.length - 1]?.focus();
-        break;
-      case 'Escape':
-        event.preventDefault();
-        this.close();
-        break;
-      case 'Tab':
-        this.close(false);
-        break;
+    if (
+      moveMenuFocus(
+        event,
+        this.items().map((item) => item.nativeElement),
+      )
+    )
+      return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      this.close();
+    } else if (event.key === 'Tab') {
+      this.close(false);
     }
   }
 

@@ -15,6 +15,7 @@
   ```
 
   Referenciado em `angular.json` (`serve.options.proxyConfig`), assim não é preciso configurar CORS em desenvolvimento.
+- O prefixo `/api` vem de `src/environments/environment.ts` (`apiBaseUrl`) e chega ao código pelo token `API_BASE_URL` (`core/config/api-base-url.ts`). Só o `TaskApi` monta URLs; o `error.interceptor` só trata respostas que começam com esse prefixo.
 - Em produção, decidir entre um proxy reverso que serve o Angular e encaminha `/api` (mesma origem) ou origens separadas com CORS na API.
 - Nada de segredo em arquivos do front-end: o bundle vai inteiro para o navegador.
 - Em desenvolvimento, a API publica o contrato em `/openapi/v1.json` e a referência interativa em `/scalar`.
