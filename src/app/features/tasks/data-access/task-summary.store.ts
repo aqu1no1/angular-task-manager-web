@@ -13,6 +13,8 @@ export class TaskSummaryStore {
     this.resource.hasValue() ? this.resource.value() : null,
   );
 
+  readonly failed = computed(() => !!this.resource.error() && !this.resource.isLoading());
+
   reload(): void {
     this.resource.reload();
   }

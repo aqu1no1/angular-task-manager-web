@@ -75,7 +75,8 @@
       "subtitle": "Let's get to what matters today.",
       "quickCreate": {
         "placeholder": "New task title",
-        "submit": "Create"
+        "submit": "Create",
+        "label": "Quick create task"
       },
       "overview": "Overview",
       "overviewCompleted": "{completed} of {total} active tasks completed",
@@ -85,7 +86,15 @@
       "seeAll": "See all",
       "lastCompleted": "Last completed:",
       "emptyTitle": "No tasks yet",
-      "emptyText": "Create your first task to see the summary, due dates and what needs attention here."
+      "emptyText": "Create your first task to see the summary, due dates and what needs attention here.",
+      "start": "Shall we start?",
+      "loading": "Loading summary",
+      "summaryErrorTitle": "Could not load the summary",
+      "blockError": "Could not load this section.",
+      "attentionEmpty": "No overdue tasks.",
+      "upcomingEmpty": "No upcoming due dates.",
+      "overdue": "Overdue",
+      "overviewCancelled": "{count, plural, one {# cancelled} other {# cancelled}}"
     },
     "list": {
       "title": "Tasks",

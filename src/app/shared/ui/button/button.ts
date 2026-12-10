@@ -6,7 +6,7 @@ import {
   input,
 } from '@angular/core';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'danger-solid';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'dark' | 'danger' | 'danger-solid';
 export type ButtonSize = 'md' | 'sm' | 'icon';
 
 const BASE =
@@ -22,6 +22,7 @@ const VARIANTS: Record<ButtonVariant, string> = {
   primary: 'bg-accent text-white enabled:hover:bg-accent-strong',
   secondary: 'border border-line-strong bg-surface text-ink enabled:hover:bg-fill',
   ghost: 'text-ink-2 enabled:hover:bg-fill',
+  dark: 'bg-ink text-white enabled:hover:bg-ink-2',
   danger: 'border border-danger-line bg-surface text-danger enabled:hover:bg-danger-soft',
   'danger-solid': 'bg-danger text-white enabled:hover:bg-danger-strong',
 };
