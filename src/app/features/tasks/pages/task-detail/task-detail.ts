@@ -5,12 +5,15 @@ import {
   effect,
   inject,
   input,
+  signal,
   untracked,
+  viewChild,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 import { LocalDatePipe } from '@core/i18n/local-date.pipe';
+import { EditTaskDialog } from '@features/tasks/components/edit-task-dialog/edit-task-dialog';
 import { PriorityIndicator } from '@features/tasks/components/priority-indicator/priority-indicator';
 import { TaskActions } from '@features/tasks/components/task-actions/task-actions';
 import { TaskConfirmations } from '@features/tasks/components/task-confirmations/task-confirmations';
@@ -19,6 +22,9 @@ import { TaskLifecycle } from '@features/tasks/components/task-lifecycle/task-li
 import { TaskStatusBadge } from '@features/tasks/components/task-status-badge/task-status-badge';
 import { TaskCommands } from '@features/tasks/data-access/task-commands';
 import { TaskDetailStore } from '@features/tasks/data-access/task-detail.store';
+import { canEdit } from '@features/tasks/domain/task-rules';
+import { CanLeave } from '@features/tasks/guards/unsaved-changes.guard';
+import { Task } from '@features/tasks/models/task';
 import { Button } from '@shared/ui/button/button';
 import { EmptyState } from '@shared/ui/empty-state/empty-state';
 import { Icon } from '@shared/ui/icon/icon';
@@ -33,6 +39,10 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
  * que ainda é possível. Se o id não existe, aparece "Tarefa não encontrada"; em
  * outras falhas, o erro com Tentar novamente.
  *
+ * Editar abre o modal sobre o detalhe; `?edit=true`, usado pelo menu da lista,
+ * já chega com ele aberto quando o status permite. Sair da página com
+ * alterações no modal pede confirmação.
+ *
  * Carregada sob demanda pela rota `/tasks/:id` em `app.routes.ts`.
  *
  * @example
@@ -44,6 +54,7 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
   selector: 'app-task-detail',
   imports: [
     Button,
+    EditTaskDialog,
     EmptyState,
     Icon,
     LocalDatePipe,
@@ -150,7 +161,7 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
                 [task]="task"
                 [busy]="commands.isBusy(task.id)"
                 (command)="commands.request($event, task)"
-                (edit)="openEdit()"
+                (edit)="editing.set(true)"
               />
             </header>
 
@@ -198,17 +209,25 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
         }
       }
     </main>
+    @if (editing() && store.task(); as task) {
+      <app-edit-task-dialog [task]="task" (saved)="onSaved($event)" (closed)="onClosed($event)" />
+    }
     <app-task-confirmations />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class TaskDetail {
+export class TaskDetail implements CanLeave {
   private readonly router = inject(Router);
+  private readonly dialog = viewChild(EditTaskDialog);
   protected readonly store = inject(TaskDetailStore);
   protected readonly commands = inject(TaskCommands);
 
   /** Id da tarefa, vindo da rota. */
   readonly id = input.required<string>();
+  /** `true` na URL abre a edição assim que a tarefa carrega. @default undefined */
+  readonly edit = input<string>();
+
+  protected readonly editing = signal(false);
 
   protected readonly notice = computed(() => {
     const task = this.store.task();
@@ -222,9 +241,28 @@ export class TaskDetail {
       const id = this.id();
       untracked(() => this.store.load(id));
     });
+
+    effect(() => {
+      const task = this.store.task();
+      if (!task || !this.edit()) return;
+      untracked(() => {
+        this.editing.set(canEdit(task));
+        void this.router.navigate(['/tasks', task.id], { replaceUrl: true });
+      });
+    });
   }
 
-  protected openEdit(): void {
-    void this.router.navigate(['/tasks', this.id()], { queryParams: { edit: true } });
+  canLeave(): boolean | Promise<boolean> {
+    return this.dialog()?.canLeave() ?? true;
+  }
+
+  protected onSaved(task: Task): void {
+    this.store.set(task);
+    this.editing.set(false);
+  }
+
+  protected onClosed(outdated: boolean): void {
+    this.editing.set(false);
+    if (outdated) this.store.reload();
   }
 }

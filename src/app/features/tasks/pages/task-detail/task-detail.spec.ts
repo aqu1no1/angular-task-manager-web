@@ -32,6 +32,7 @@ async function setup(url = '/tasks/a') {
   const harness = await RouterTestingHarness.create(url);
   const http = TestBed.inject(HttpTestingController);
   const element = harness.routeNativeElement as HTMLElement;
+  const root = element.parentElement as HTMLElement;
   const settle = async () => {
     await new Promise((resolve) => setTimeout(resolve));
     TestBed.tick();
@@ -47,12 +48,12 @@ async function setup(url = '/tasks/a') {
       item.textContent?.replace(/\s+/g, ' ').trim(),
     );
   const click = async (selector: string, text: string) => {
-    Array.from(element.querySelectorAll<HTMLButtonElement>(selector))
+    Array.from(root.querySelectorAll<HTMLButtonElement>(selector))
       .find((button) => button.textContent?.includes(text))
       ?.click();
     await settle();
   };
-  return { http, element, settle, load, texts, click, router: TestBed.inject(Router) };
+  return { http, element, root, settle, load, texts, click, router: TestBed.inject(Router) };
 }
 
 describe('TaskDetail', () => {
@@ -165,5 +166,34 @@ describe('TaskDetail', () => {
     await load();
 
     expect(texts('h1')).toEqual(['Tarefa a']);
+  });
+
+  it('Editar abre o modal e salvar atualiza o detalhe', async () => {
+    const { load, click, http, settle, texts, element } = await setup();
+    await load();
+    const root = element.parentElement as HTMLElement;
+
+    await click('app-task-actions button', 'Editar');
+    (root.querySelector('app-edit-task-dialog button[type="submit"]') as HTMLElement).click();
+    http
+      .expectOne({ method: 'PUT', url: '/api/tasks/a' })
+      .flush(taskFixture('a', { title: 'Novo título' }));
+    await settle();
+
+    expect(root.querySelector('app-edit-task-dialog')).toBeNull();
+    expect(texts('h1')).toEqual(['Novo título']);
+  });
+
+  it.each([
+    ['Pending', true],
+    ['Completed', false],
+  ] as const)('?edit=true com %s abre a edição: %s', async (status, opens) => {
+    const { load, settle, element, router } = await setup('/tasks/a?edit=true');
+
+    await load({ status });
+    await settle();
+
+    expect(element.parentElement?.querySelector('app-edit-task-dialog') !== null).toBe(opens);
+    expect(router.url).toBe('/tasks/a');
   });
 });
