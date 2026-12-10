@@ -7,6 +7,7 @@ import { TaskFilters } from '@features/tasks/components/task-filters/task-filter
 import { TASK_GRID } from '@features/tasks/components/task-row/task-row';
 import { TaskTable } from '@features/tasks/components/task-table/task-table';
 import { TaskListStore } from '@features/tasks/data-access/task-list.store';
+import { pageRange } from '@features/tasks/models/page';
 import { Button } from '@shared/ui/button/button';
 import { EmptyState } from '@shared/ui/empty-state/empty-state';
 import { Icon } from '@shared/ui/icon/icon';
@@ -180,14 +181,5 @@ export class TaskList {
   protected readonly grid = TASK_GRID;
   protected readonly skeletonRows = [1, 2, 3, 4];
 
-  protected readonly range = computed(() => {
-    const page = this.store.page();
-    if (!page) return { from: 0, to: 0, total: 0 };
-    const from = (page.page - 1) * page.pageSize + 1;
-    return {
-      from,
-      to: Math.min(from + page.items.length - 1, page.totalCount),
-      total: page.totalCount,
-    };
-  });
+  protected readonly range = computed(() => pageRange(this.store.page()));
 }

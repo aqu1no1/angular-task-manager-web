@@ -12,7 +12,8 @@
       "retry": "Tentar novamente",
       "clearFilters": "Limpar filtros",
       "moreActions": "Mais ações",
-      "close": "Fechar"
+      "close": "Fechar",
+      "view": "Ver"
     },
     "optional": "opcional",
     "saving": "Salvando…",
@@ -179,7 +180,16 @@
       "title": "Arquivadas",
       "subtitle": "Tarefas concluídas que saíram da lista principal. Desarquivar não altera o status.",
       "search": "Buscar arquivadas",
-      "emptyTitle": "Nenhuma tarefa arquivada"
+      "emptyTitle": "Nenhuma tarefa arquivada",
+      "tableLabel": "Lista de tarefas arquivadas",
+      "readOnly": "Somente leitura: não podem ser editadas nem excluídas",
+      "loadErrorTitle": "Não foi possível carregar as arquivadas",
+      "emptyText": "Tarefas concluídas que você arquivar aparecem aqui. Desarquivar devolve a tarefa para a lista sem mudar o status.",
+      "seeTasks": "Ver tarefas",
+      "noResultsTitle": "Nada nas arquivadas",
+      "noResultsText": "Nenhuma tarefa arquivada corresponde a “{search}”.",
+      "clearSearch": "Limpar busca",
+      "count": "{count, plural, one {# tarefa arquivada} other {# tarefas arquivadas}}"
     },
     "dialogs": {
       "delete": {

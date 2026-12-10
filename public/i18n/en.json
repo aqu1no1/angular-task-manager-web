@@ -12,7 +12,8 @@
       "retry": "Try again",
       "clearFilters": "Clear filters",
       "moreActions": "More actions",
-      "close": "Close"
+      "close": "Close",
+      "view": "View"
     },
     "optional": "optional",
     "saving": "Saving…",
@@ -179,7 +180,16 @@
       "title": "Archived",
       "subtitle": "Completed tasks removed from the main list. Unarchiving does not change the status.",
       "search": "Search archived",
-      "emptyTitle": "No archived tasks"
+      "emptyTitle": "No archived tasks",
+      "tableLabel": "Archived task list",
+      "readOnly": "Read-only: they cannot be edited or deleted",
+      "loadErrorTitle": "Could not load the archived tasks",
+      "emptyText": "Completed tasks you archive show up here. Unarchiving returns the task to the list without changing its status.",
+      "seeTasks": "View tasks",
+      "noResultsTitle": "Nothing in the archive",
+      "noResultsText": "No archived task matches “{search}”.",
+      "clearSearch": "Clear search",
+      "count": "{count, plural, one {# archived task} other {# archived tasks}}"
     },
     "dialogs": {
       "delete": {
