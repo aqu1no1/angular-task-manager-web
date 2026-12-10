@@ -1,9 +1,10 @@
 import { Injectable, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
 import { Observable, Subject, map } from 'rxjs';
 
 import { ApiError, apiErrorMessageKey } from '@core/http/api-error';
-import { ToastService } from '@core/notifications/toast.service';
+import { ToastAction, ToastService } from '@core/notifications/toast.service';
 import { TaskCommand } from '@features/tasks/domain/task-rules';
 import { Task } from '@features/tasks/models/task';
 import { TaskApi } from './task-api';
@@ -39,6 +40,7 @@ function needsConfirmation(command: TaskCommand): command is ConfirmedCommand {
 @Injectable({ providedIn: 'root' })
 export class TaskCommands {
   private readonly api = inject(TaskApi);
+  private readonly router = inject(Router);
   private readonly summary = inject(TaskSummaryStore);
   private readonly toasts = inject(ToastService);
   private readonly transloco = inject(TranslocoService);
@@ -116,15 +118,23 @@ export class TaskCommands {
 
   private notifySuccess(command: TaskCommand, task: Task): void {
     const message = this.transloco.translate<string>(SUCCESS_KEYS[command], { title: task.title });
-    this.toasts.success(
-      message,
-      command === 'archive'
-        ? {
-            label: this.transloco.translate('common.actions.undo'),
-            run: () => this.request('unarchive', task),
-          }
-        : undefined,
-    );
+    this.toasts.success(message, this.followUp(command, task));
+  }
+
+  private followUp(command: TaskCommand, task: Task): ToastAction | undefined {
+    if (command === 'archive') {
+      return {
+        label: this.transloco.translate('common.actions.undo'),
+        run: () => this.request('unarchive', task),
+      };
+    }
+    if (command === 'unarchive' && this.router.url !== `/tasks/${task.id}`) {
+      return {
+        label: this.transloco.translate('common.actions.view'),
+        run: () => void this.router.navigate(['/tasks', task.id]),
+      };
+    }
+    return undefined;
   }
 
   private finish(id: string): void {
