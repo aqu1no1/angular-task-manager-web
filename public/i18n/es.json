@@ -118,7 +118,8 @@
       "tabsLabel": "Filtrar por estado",
       "searchLabel": "Buscar tareas",
       "tableLabel": "Lista de tareas",
-      "loading": "Cargando tareas"
+      "loading": "Cargando tareas",
+      "moreActionsFor": "Más acciones: {title}"
     },
     "new": {
       "title": "Nueva tarea",
@@ -178,7 +179,11 @@
       "created": "Tarea creada como Pendiente",
       "archived": "Tarea archivada",
       "unarchived": "“{title}” volvió a la lista",
-      "deleted": "Tarea eliminada"
+      "deleted": "Tarea eliminada",
+      "started": "Tarea iniciada",
+      "completed": "Tarea completada",
+      "cancelled": "Tarea cancelada",
+      "actionFailed": "No se pudo completar la acción"
     },
     "dueDate": {
       "overdue": "{date} · atrasada"
@@ -198,11 +203,11 @@
   },
   "errors": {
     "http": {
-      "network": "Sin conexión con la API. No se cambió nada; inténtalo de nuevo.",
       "400": "Revisa los campos destacados. No se guardó nada.",
       "404": "Esta tarea ya no existe. Puede que se haya eliminado o que el enlace sea incorrecto.",
       "409": "Esta acción no está permitida en el estado actual de la tarea.",
-      "500": "Error inesperado del servidor. Lo que escribiste sigue aquí."
+      "500": "Error inesperado del servidor. Lo que escribiste sigue aquí.",
+      "network": "Sin conexión con la API. No se cambió nada; inténtalo de nuevo."
     },
     "api": {
       "VALIDATION_FAILED": "La API rechazó uno o más campos. No se guardó nada.",

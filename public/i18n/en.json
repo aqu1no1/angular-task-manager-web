@@ -118,7 +118,8 @@
       "tabsLabel": "Filter by status",
       "searchLabel": "Search tasks",
       "tableLabel": "Task list",
-      "loading": "Loading tasks"
+      "loading": "Loading tasks",
+      "moreActionsFor": "More actions: {title}"
     },
     "new": {
       "title": "New task",
@@ -178,7 +179,11 @@
       "created": "Task created as Pending",
       "archived": "Task archived",
       "unarchived": "“{title}” is back in the list",
-      "deleted": "Task deleted"
+      "deleted": "Task deleted",
+      "started": "Task started",
+      "completed": "Task completed",
+      "cancelled": "Task cancelled",
+      "actionFailed": "The action could not be completed"
     },
     "dueDate": {
       "overdue": "{date} · overdue"
@@ -198,11 +203,11 @@
   },
   "errors": {
     "http": {
-      "network": "No connection to the API. Nothing changed; try again.",
       "400": "Check the highlighted fields. Nothing was saved.",
       "404": "This task no longer exists. It may have been deleted or the link is wrong.",
       "409": "This action is not allowed in the task's current state.",
-      "500": "Unexpected server error. What you typed is still here."
+      "500": "Unexpected server error. What you typed is still here.",
+      "network": "No connection to the API. Nothing changed; try again."
     },
     "api": {
       "VALIDATION_FAILED": "The API rejected one or more fields. Nothing was saved.",

@@ -9,7 +9,7 @@ O plano é aprender Angular **escrevendo o código pessoalmente**, usando os doc
 - [x] **2. Criar a feature `tasks`**: rota `/tasks` e `task-list` com dados simulados locais.
 - [ ] **3. Criar componentes próprios**: `task-card` e um estado vazio com Tailwind.
 - [x] **4. Criar `task-api`**: configurar `provideHttpClient()` e a chamada de listagem.
-- [ ] **5. Conectar ao backend .NET**: alinhar URL/proxy e formatos dos DTOs.
+- [x] **5. Conectar ao backend .NET**: alinhar URL/proxy e formatos dos DTOs.
 - [ ] **6. Criar `task-form`**: Reactive Forms e validações de interface.
 - [x] **7. Adicionar Signals e filtros**: estado da tela, loading e feedback de erro.
 - [ ] **8. Adicionar testes Vitest**: componente, formulário e serviço HTTP simulado.
