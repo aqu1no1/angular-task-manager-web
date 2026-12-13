@@ -131,7 +131,10 @@
       "description": "Descrição",
       "priority": "Prioridade",
       "dueDate": "Prazo",
-      "statusHint": "O status muda pelas ações da tarefa, não aqui."
+      "statusHint": "O status muda pelas ações da tarefa, não aqui.",
+      "descriptionPlaceholder": "Detalhes da tarefa",
+      "saveFailed": "Não foi possível salvar",
+      "saveFailedTitle": "Não foi possível salvar."
     },
     "lifecycle": {
       "title": "Ciclo de vida",
@@ -139,7 +142,8 @@
       "current": "Etapa atual e próximas transições possíveis.",
       "finalStates": "Concluída e Cancelada são estados finais.",
       "onlyCompletedArchive": "Só tarefas concluídas podem ser arquivadas.",
-      "serverDate": "A data de conclusão é registrada pelo servidor."
+      "serverDate": "A data de conclusão é registrada pelo servidor.",
+      "pendingOrInProgress": "Pendente ou em andamento"
     },
     "detail": {
       "title": "Tarefa",
@@ -199,6 +203,10 @@
     },
     "priority": {
       "required": "Escolha uma prioridade."
+    },
+    "dueDate": {
+      "incomplete": "Preencha a data e a hora, ou limpe o campo.",
+      "invalid": "O prazo não é uma data válida."
     }
   },
   "errors": {

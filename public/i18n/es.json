@@ -131,7 +131,10 @@
       "description": "Descripción",
       "priority": "Prioridad",
       "dueDate": "Vencimiento",
-      "statusHint": "El estado cambia con las acciones de la tarea, no aquí."
+      "statusHint": "El estado cambia con las acciones de la tarea, no aquí.",
+      "descriptionPlaceholder": "Detalles de la tarea",
+      "saveFailed": "No se pudo guardar",
+      "saveFailedTitle": "No se pudo guardar."
     },
     "lifecycle": {
       "title": "Ciclo de vida",
@@ -139,7 +142,8 @@
       "current": "Etapa actual y próximas transiciones posibles.",
       "finalStates": "Completada y Cancelada son estados finales.",
       "onlyCompletedArchive": "Solo se pueden archivar las tareas completadas.",
-      "serverDate": "La fecha de finalización la registra el servidor."
+      "serverDate": "La fecha de finalización la registra el servidor.",
+      "pendingOrInProgress": "Pendiente o en curso"
     },
     "detail": {
       "title": "Tarea",
@@ -199,6 +203,10 @@
     },
     "priority": {
       "required": "Elige una prioridad."
+    },
+    "dueDate": {
+      "incomplete": "Completa la fecha y la hora, o limpia el campo.",
+      "invalid": "El vencimiento no es una fecha válida."
     }
   },
   "errors": {

@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
 
+import { unsavedChangesGuard } from '@features/tasks/guards/unsaved-changes.guard';
+
 export const routes: Routes = [
   {
     path: '',
@@ -19,6 +21,7 @@ export const routes: Routes = [
       {
         path: 'new',
         title: 'tasks.new.title',
+        canDeactivate: [unsavedChangesGuard],
         loadComponent: () =>
           import('@features/tasks/pages/task-new/task-new').then((m) => m.TaskNew),
       },
