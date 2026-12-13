@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
   Component,
+  DestroyRef,
   Directive,
   ElementRef,
   computed,
@@ -17,6 +18,8 @@ import { Icon } from '@shared/ui/icon/icon';
 import { IconName } from '@shared/ui/icon/icon-name';
 import { moveMenuFocus } from './menu-keys';
 
+const GAP = 8;
+
 let nextId = 0;
 
 /**
@@ -28,6 +31,10 @@ let nextId = 0;
  * última, com seta para cima); setas, `Home` e `End` navegam, e `Esc`, `Tab`,
  * clicar numa opção ou clicar fora fecham o menu. Ao fechar pelo teclado ou
  * por uma opção, o foco volta ao botão.
+ *
+ * O painel é posicionado em relação à janela, para não ser cortado por tabelas
+ * com rolagem, e abre para cima quando não cabe abaixo do botão. Ao rolar ou
+ * redimensionar a janela, ele acompanha o botão.
  *
  * @example
  * ```html
@@ -52,6 +59,7 @@ let nextId = 0;
       type="button"
       variant="ghost"
       size="icon"
+      [disabled]="disabled()"
       [class.bg-fill]="open()"
       [class.text-ink]="open()"
       aria-haspopup="menu"
@@ -66,10 +74,11 @@ let nextId = 0;
     </button>
     @if (open()) {
       <div
+        #panel
         [id]="id"
         role="menu"
         [attr.aria-label]="label()"
-        class="absolute top-full right-0 z-30 mt-2 flex w-55 flex-col gap-0.5 rounded-xl border border-line bg-surface p-1.5 text-left shadow-menu"
+        class="fixed z-30 flex w-55 flex-col gap-0.5 rounded-xl border border-line bg-surface p-1.5 text-left shadow-menu"
         (keydown)="onKeydown($event)"
       >
         <ng-content />
@@ -82,16 +91,25 @@ export class Menu {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly trigger = viewChild.required('trigger', { read: ElementRef<HTMLButtonElement> });
+  private readonly panel = viewChild<ElementRef<HTMLElement>>('panel');
   private readonly items = contentChildren(MenuItem, { descendants: true });
 
   /** Nome acessível do botão e do menu, já traduzido. */
   readonly label = input.required<string>();
   /** Ícone do botão que abre o menu. @default 'more' */
   readonly icon = input<IconName>('more');
+  /** Desabilita o botão que abre o menu. @default false */
+  readonly disabled = input(false);
 
   protected readonly id = `menu-${nextId++}`;
   protected readonly open = signal(false);
   private readonly elements = computed(() => this.items().map((item) => item.element));
+  private readonly view = this.host.nativeElement.ownerDocument.defaultView;
+  private readonly follow = () => this.place();
+
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.stopWatching());
+  }
 
   protected toggle(): void {
     if (this.open()) {
@@ -126,14 +144,35 @@ export class Menu {
   close(restoreFocus = true): void {
     if (!this.open()) return;
     this.open.set(false);
+    this.stopWatching();
     if (restoreFocus) this.trigger().nativeElement.focus();
   }
 
   private show(at: 'first' | 'last'): void {
     this.open.set(true);
     this.cdr.detectChanges();
+    this.place();
     const elements = this.elements();
-    (at === 'first' ? elements[0] : elements.at(-1))?.focus();
+    (at === 'first' ? elements[0] : elements.at(-1))?.focus({ preventScroll: true });
+    this.view?.addEventListener('scroll', this.follow, { capture: true, passive: true });
+    this.view?.addEventListener('resize', this.follow);
+  }
+
+  private place(): void {
+    const panel = this.panel()?.nativeElement;
+    if (!panel || !this.view) return;
+    const button = this.trigger().nativeElement.getBoundingClientRect();
+    const { width, height } = panel.getBoundingClientRect();
+    const below = button.bottom + GAP;
+    const above = button.top - GAP - height;
+    const fitsBelow = below + height <= this.view.innerHeight;
+    panel.style.top = `${fitsBelow || above < 0 ? below : above}px`;
+    panel.style.left = `${Math.max(GAP, button.right - width)}px`;
+  }
+
+  private stopWatching(): void {
+    this.view?.removeEventListener('scroll', this.follow, { capture: true });
+    this.view?.removeEventListener('resize', this.follow);
   }
 }
 

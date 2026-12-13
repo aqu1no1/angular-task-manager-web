@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 import { TASK_GRID, TaskRow } from '@features/tasks/components/task-row/task-row';
+import { TaskCommands } from '@features/tasks/data-access/task-commands';
 import { Task } from '@features/tasks/models/task';
 
 /**
@@ -9,7 +10,8 @@ import { Task } from '@features/tasks/models/task';
  *
  * Usa grid com os papéis ARIA de tabela, para que leitores de tela anunciem
  * linhas e colunas. Em telas estreitas a tabela mantém a largura mínima e rola
- * na horizontal. Os estados de carregando, vazio e erro ficam com a página.
+ * na horizontal. As ações das linhas vão para o `TaskCommands`; a página precisa
+ * ter um `app-task-confirmations` para cancelar e excluir. Os estados de carregando, vazio e erro ficam com a página.
  *
  * @example
  * ```html
@@ -21,18 +23,25 @@ import { Task } from '@features/tasks/models/task';
   imports: [TaskRow, TranslocoPipe],
   host: { class: 'block overflow-x-auto' },
   template: `
-    <div role="table" class="min-w-180" [attr.aria-label]="'tasks.list.tableLabel' | transloco">
+    <div role="table" class="min-w-215" [attr.aria-label]="'tasks.list.tableLabel' | transloco">
       <div role="rowgroup">
         <div role="row" [class]="headerClass">
           <span role="columnheader">{{ 'tasks.list.columns.title' | transloco }}</span>
           <span role="columnheader">{{ 'tasks.list.columns.status' | transloco }}</span>
           <span role="columnheader">{{ 'tasks.list.columns.priority' | transloco }}</span>
           <span role="columnheader">{{ 'tasks.list.columns.dueDate' | transloco }}</span>
+          <span role="columnheader" class="text-right">{{
+            'tasks.list.columns.actions' | transloco
+          }}</span>
         </div>
       </div>
       <div role="rowgroup">
         @for (task of tasks(); track task.id) {
-          <app-task-row [task]="task" />
+          <app-task-row
+            [task]="task"
+            [busy]="commands.isBusy(task.id)"
+            (command)="commands.request($event, task)"
+          />
         }
       </div>
     </div>
@@ -40,6 +49,8 @@ import { Task } from '@features/tasks/models/task';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TaskTable {
+  protected readonly commands = inject(TaskCommands);
+
   /** Tarefas da página atual. */
   readonly tasks = input.required<readonly Task[]>();
 

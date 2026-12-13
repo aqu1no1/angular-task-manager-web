@@ -6,6 +6,7 @@ import {
   canEdit,
   canTransition,
   canUnarchive,
+  menuGroups,
   primaryAction,
 } from './task-rules';
 
@@ -54,5 +55,24 @@ describe('regras da tarefa', () => {
     expect(canDelete(task)).toBe(false);
     expect(canUnarchive(task)).toBe(true);
     expect(primaryAction(task)).toBe('unarchive');
+  });
+
+  it.each([
+    [
+      'Pending',
+      [
+        ['complete', 'edit'],
+        ['cancel', 'delete'],
+      ],
+    ],
+    ['InProgress', [['cancel', 'edit'], ['delete']]],
+    ['Completed', [['open'], ['delete']]],
+    ['Cancelled', [['open'], ['delete']]],
+  ] as const)('o menu de %s tem %j', (status, expected) => {
+    expect(menuGroups(active(status))).toEqual(expected);
+  });
+
+  it('o menu de uma arquivada só abre', () => {
+    expect(menuGroups({ status: 'Completed', isArchived: true })).toEqual([['open']]);
   });
 });

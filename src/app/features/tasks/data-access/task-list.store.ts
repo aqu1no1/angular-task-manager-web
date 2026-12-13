@@ -1,5 +1,5 @@
-import { Injectable, computed, inject } from '@angular/core';
-import { rxResource, toSignal } from '@angular/core/rxjs-interop';
+import { Injectable, computed, effect, inject, untracked } from '@angular/core';
+import { rxResource, takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { map } from 'rxjs';
 
@@ -7,6 +7,7 @@ import { ApiError } from '@core/http/api-error';
 import { Page } from '@features/tasks/models/page';
 import { Task } from '@features/tasks/models/task';
 import { TaskApi } from './task-api';
+import { TaskCommands } from './task-commands';
 import {
   DEFAULT_FILTERS,
   TaskListFilters,
@@ -48,19 +49,27 @@ export class TaskListStore {
   });
 
   readonly state = computed<TaskListState>(() => {
-    if (this.tasks.isLoading()) return 'loading';
+    if (this.tasks.isLoading() && !this.tasks.hasValue()) return 'loading';
     if (this.error()) return 'error';
     const page = this.page();
     if (!page || page.items.length > 0) return 'success';
     return this.hasFilters() || this.filters().page > 1 ? 'noResults' : 'empty';
   });
 
-  update(changes: Partial<TaskListFilters>): void {
-    const next = { ...this.filters(), page: 1, ...changes };
-    void this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: toTaskListParams(next),
+  constructor() {
+    inject(TaskCommands)
+      .changes.pipe(takeUntilDestroyed())
+      .subscribe(() => this.tasks.reload());
+
+    effect(() => {
+      const page = this.page();
+      if (!page || page.items.length > 0 || page.totalCount === 0) return;
+      untracked(() => this.navigate({ ...this.filters(), page: page.totalPages }, true));
     });
+  }
+
+  update(changes: Partial<TaskListFilters>): void {
+    this.navigate({ ...this.filters(), page: 1, ...changes });
   }
 
   goToPage(page: number): void {
@@ -74,5 +83,13 @@ export class TaskListStore {
   reload(): void {
     this.tasks.reload();
     this.summaryStore.reload();
+  }
+
+  private navigate(filters: TaskListFilters, replaceUrl = false): void {
+    void this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: toTaskListParams(filters),
+      replaceUrl,
+    });
   }
 }

@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 
+import { TaskConfirmations } from '@features/tasks/components/task-confirmations/task-confirmations';
 import { TaskFilters } from '@features/tasks/components/task-filters/task-filters';
 import { TASK_GRID } from '@features/tasks/components/task-row/task-row';
 import { TaskTable } from '@features/tasks/components/task-table/task-table';
@@ -23,6 +24,9 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
  * sem tarefas, um convite para criar a primeira; com filtros sem resultado, a
  * opção de limpar; e, se a API falhar, o erro com Tentar novamente.
  *
+ * Cada linha tem a ação rápida do status e o menu "Mais ações". Depois de uma
+ * ação, a lista e os contadores são recarregados sem voltar ao esqueleto.
+ *
  * Carregada sob demanda pela rota `/tasks` em `app.routes.ts`.
  *
  * @example
@@ -39,6 +43,7 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
     Pagination,
     RouterLink,
     Skeleton,
+    TaskConfirmations,
     TaskFilters,
     TaskTable,
     TranslocoPipe,
@@ -94,6 +99,7 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
                   <app-skeleton width="80px" height="20px" />
                   <app-skeleton width="60px" />
                   <app-skeleton width="90px" />
+                  <app-skeleton class="justify-self-end" width="90px" height="28px" />
                 </div>
               }
             </div>
@@ -165,6 +171,7 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
         }
       </section>
     </main>
+    <app-task-confirmations />
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

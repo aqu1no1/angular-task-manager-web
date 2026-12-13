@@ -118,7 +118,8 @@
       "tabsLabel": "Filtrar por status",
       "searchLabel": "Buscar tarefas",
       "tableLabel": "Lista de tarefas",
-      "loading": "Carregando tarefas"
+      "loading": "Carregando tarefas",
+      "moreActionsFor": "Mais ações: {title}"
     },
     "new": {
       "title": "Nova tarefa",
@@ -178,7 +179,11 @@
       "created": "Tarefa criada como Pendente",
       "archived": "Tarefa arquivada",
       "unarchived": "“{title}” voltou para a lista",
-      "deleted": "Tarefa excluída"
+      "deleted": "Tarefa excluída",
+      "started": "Tarefa iniciada",
+      "completed": "Tarefa concluída",
+      "cancelled": "Tarefa cancelada",
+      "actionFailed": "Não foi possível concluir a ação"
     },
     "dueDate": {
       "overdue": "{date} · atrasada"
@@ -198,11 +203,11 @@
   },
   "errors": {
     "http": {
-      "network": "Sem conexão com a API. Nada foi alterado; tente de novo.",
       "400": "Revise os campos destacados. Nada foi salvo.",
       "404": "Essa tarefa não existe mais. Ela pode ter sido excluída ou o link está incorreto.",
       "409": "A ação não é permitida no estado atual da tarefa.",
-      "500": "Erro inesperado no servidor. O que você digitou continua aqui."
+      "500": "Erro inesperado no servidor. O que você digitou continua aqui.",
+      "network": "Sem conexão com a API. Nada foi alterado; tente de novo."
     },
     "api": {
       "VALIDATION_FAILED": "A API recusou um ou mais campos. Nada foi salvo.",

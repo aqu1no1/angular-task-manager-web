@@ -129,4 +129,29 @@ describe('Menu', () => {
     expect(items()[2].className).toContain('text-danger');
     expect(items()[0].className).toContain('text-ink');
   });
+
+  it('abre para cima quando não cabe abaixo do botão e acompanha a rolagem', () => {
+    const { fixture, trigger, element } = setup();
+    const button = vi.spyOn(trigger, 'getBoundingClientRect');
+    const original = HTMLElement.prototype.getBoundingClientRect;
+    const panels = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockImplementation(function (this: HTMLElement) {
+        return this.getAttribute('role') === 'menu'
+          ? new DOMRect(0, 0, 220, 150)
+          : original.call(this);
+      });
+    button.mockReturnValue(new DOMRect(400, window.innerHeight - 40, 32, 32));
+
+    trigger.click();
+    fixture.detectChanges();
+    const panel = element.querySelector('[role="menu"]') as HTMLElement;
+    expect(panel.style.top).toBe(`${window.innerHeight - 40 - 8 - 150}px`);
+    expect(panel.style.left).toBe('212px');
+
+    button.mockReturnValue(new DOMRect(400, 100, 32, 32));
+    window.dispatchEvent(new Event('scroll'));
+    expect(panel.style.top).toBe('140px');
+    panels.mockRestore();
+  });
 });

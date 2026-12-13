@@ -7,50 +7,16 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { filter, firstValueFrom } from 'rxjs';
 
 import { errorInterceptor } from '@core/interceptors/error.interceptor';
-import { Task } from '@features/tasks/models/task';
-import { TaskSummary } from '@features/tasks/models/task-summary';
 import { translocoTesting } from '@testing/i18n';
+import {
+  pageFixture as page,
+  summaryFixture as summary,
+  taskFixture as task,
+} from '@testing/tasks';
 import { TaskList } from './task-list';
 
 @Component({ template: '', changeDetection: ChangeDetectionStrategy.OnPush })
 class Blank {}
-
-const summary: TaskSummary = {
-  total: 32,
-  pending: 12,
-  inProgress: 7,
-  completed: 9,
-  cancelled: 4,
-  overdue: 3,
-  archived: 6,
-};
-
-function task(id: string, overrides: Partial<Task> = {}): Task {
-  return {
-    id,
-    title: `Tarefa ${id}`,
-    description: 'Descrição',
-    status: 'Pending',
-    priority: 'Medium',
-    dueDate: null,
-    completedAt: null,
-    isArchived: false,
-    isOverdue: false,
-    createdAt: '2026-10-20T12:00:00Z',
-    updatedAt: '2026-10-20T12:00:00Z',
-    ...overrides,
-  };
-}
-
-function page(items: Task[], pageNumber = 1, totalCount = items.length) {
-  return {
-    items,
-    page: pageNumber,
-    pageSize: 8,
-    totalCount,
-    totalPages: Math.ceil(totalCount / 8),
-  };
-}
 
 async function setup(url = '/tasks') {
   TestBed.configureTestingModule({
@@ -198,5 +164,38 @@ describe('TaskList', () => {
     await render();
 
     expect(element().querySelectorAll('app-task-row')).toHaveLength(1);
+  });
+
+  it('depois de uma ação recarrega a lista sem voltar ao esqueleto', async () => {
+    const { listRequest, flushSummary, render, element, http } = await setup();
+    (await listRequest()).flush(page([task('a')]));
+    flushSummary();
+    await render();
+
+    const start = element().querySelector('app-task-row button') as HTMLButtonElement;
+    expect(start.textContent?.trim()).toBe('Iniciar');
+    start.click();
+    const patch = http.expectOne('/api/tasks/a/status');
+    expect(patch.request.body).toEqual({ status: 'InProgress' });
+    patch.flush(task('a', { status: 'InProgress' }));
+
+    const reload = await listRequest();
+    expect(element().querySelectorAll('app-task-row')).toHaveLength(1);
+    expect(http.match('/api/tasks/summary')).toHaveLength(1);
+    reload.flush(page([task('a', { status: 'InProgress' })]));
+    await render();
+
+    expect(element().querySelector('app-task-row button')?.textContent?.trim()).toBe('Concluir');
+  });
+
+  it('quando a página fica vazia volta para a última que existe', async () => {
+    const { listRequest, render, router, navigation } = await setup('/tasks?page=3');
+
+    const done = navigation();
+    (await listRequest()).flush(page([], 3, 16));
+    await render();
+    await done;
+
+    expect(router.url).toBe('/tasks?page=2');
   });
 });
