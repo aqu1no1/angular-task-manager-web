@@ -78,10 +78,16 @@ import { IconName } from './icon-name';
         @case ('arrow-left') {
           <path d="M19 12H5M12 19l-7-7 7-7" />
         }
+        @case ('arrow-right') {
+          <path d="M5 12h14M12 5l7 7-7 7" />
+        }
         @case ('more') {
           <circle cx="5" cy="12" r="1.6" />
           <circle cx="12" cy="12" r="1.6" />
           <circle cx="19" cy="12" r="1.6" />
+        }
+        @case ('play') {
+          <path d="M7 5v14l11-7z" />
         }
         @case ('lock') {
           <rect x="5" y="11" width="14" height="10" rx="2" />

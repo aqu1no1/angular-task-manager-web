@@ -35,7 +35,8 @@ import { FocusTrap } from './focus-trap';
           [attr.role]="kind()"
           [attr.aria-labelledby]="labelledBy() || null"
           [attr.aria-describedby]="describedBy() || null"
-          class="flex max-h-full w-full flex-col gap-4 overflow-y-auto rounded-modal bg-surface p-6 shadow-modal outline-none"
+          class="flex max-h-full w-full flex-col overflow-y-auto rounded-modal bg-surface shadow-modal outline-none"
+          [class]="flush() ? '' : 'gap-4 p-6'"
           [style.max-width]="width()"
           (keydown.escape)="onEscape($event)"
         >
@@ -57,6 +58,8 @@ export class Modal {
   readonly kind = input<'dialog' | 'alertdialog'>('dialog');
   /** Largura máxima em qualquer unidade CSS. @default '440px' */
   readonly width = input('440px');
+  /** Tira o espaço interno, para conteúdos com rodapé próprio. @default false */
+  readonly flush = input(false, { transform: booleanAttribute });
   /** Emite quando o usuário pede para fechar com `Esc` ou clique no fundo. */
   readonly closed = output<void>();
 

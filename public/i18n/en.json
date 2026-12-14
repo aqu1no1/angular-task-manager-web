@@ -12,7 +12,8 @@
       "retry": "Try again",
       "clearFilters": "Clear filters",
       "moreActions": "More actions",
-      "close": "Close"
+      "close": "Close",
+      "view": "View"
     },
     "optional": "optional",
     "saving": "Saving…",
@@ -24,7 +25,9 @@
       "previous": "Previous page",
       "next": "Next page",
       "page": "Page {page}"
-    }
+    },
+    "yes": "Yes",
+    "no": "No"
   },
   "nav": {
     "menu": "Menu",
@@ -34,7 +37,8 @@
     "newTask": "New task",
     "language": "Language",
     "main": "Main",
-    "languageCurrent": "Language: {name}"
+    "languageCurrent": "Language: {name}",
+    "breadcrumb": "Breadcrumb"
   },
   "language": {
     "pt-BR": "Português (Brasil)",
@@ -71,7 +75,8 @@
       "subtitle": "Let's get to what matters today.",
       "quickCreate": {
         "placeholder": "New task title",
-        "submit": "Create"
+        "submit": "Create",
+        "label": "Quick create task"
       },
       "overview": "Overview",
       "overviewCompleted": "{completed} of {total} active tasks completed",
@@ -81,7 +86,15 @@
       "seeAll": "See all",
       "lastCompleted": "Last completed:",
       "emptyTitle": "No tasks yet",
-      "emptyText": "Create your first task to see the summary, due dates and what needs attention here."
+      "emptyText": "Create your first task to see the summary, due dates and what needs attention here.",
+      "start": "Shall we start?",
+      "loading": "Loading summary",
+      "summaryErrorTitle": "Could not load the summary",
+      "blockError": "Could not load this section.",
+      "attentionEmpty": "No overdue tasks.",
+      "upcomingEmpty": "No upcoming due dates.",
+      "overdue": "Overdue",
+      "overviewCancelled": "{count, plural, one {# cancelled} other {# cancelled}}"
     },
     "list": {
       "title": "Tasks",
@@ -131,7 +144,10 @@
       "description": "Description",
       "priority": "Priority",
       "dueDate": "Due date",
-      "statusHint": "The status changes through the task actions, not here."
+      "statusHint": "The status changes through the task actions, not here.",
+      "descriptionPlaceholder": "Task details",
+      "saveFailed": "Could not save",
+      "saveFailedTitle": "Could not save."
     },
     "lifecycle": {
       "title": "Lifecycle",
@@ -139,7 +155,17 @@
       "current": "Current step and possible next transitions.",
       "finalStates": "Completed and Cancelled are final states.",
       "onlyCompletedArchive": "Only completed tasks can be archived.",
-      "serverDate": "The completion date is recorded by the server."
+      "serverDate": "The completion date is recorded by the server.",
+      "pendingOrInProgress": "Pending or in progress",
+      "currentCreatedAt": "Current step · created on {date}",
+      "createdAt": "Created on {date}",
+      "completedAt": "Completed on {date}",
+      "currentStep": "Current step",
+      "optional": "Optional",
+      "final": "final",
+      "finalState": "Final state",
+      "serverDefined": "Date set by the server",
+      "archiveLater": "Archiving becomes available once the task is completed."
     },
     "detail": {
       "title": "Task",
@@ -151,13 +177,28 @@
       "completedAt": "Completed",
       "archived": "Archived",
       "readOnly": "Read only. Archived tasks cannot be edited, change status or be deleted.",
-      "cancelledFinal": "Cancelled is a final state: it can only be deleted."
+      "cancelledFinal": "Cancelled is a final state: it can only be deleted.",
+      "loading": "Loading task",
+      "notFoundTitle": "Task not found",
+      "loadErrorTitle": "Could not load the task",
+      "dueAt": "Due {date}",
+      "noDescription": "No description",
+      "completedFinal": "A completed task cannot be edited or change status. Archive it to remove it from the main list."
     },
     "archived": {
       "title": "Archived",
       "subtitle": "Completed tasks removed from the main list. Unarchiving does not change the status.",
       "search": "Search archived",
-      "emptyTitle": "No archived tasks"
+      "emptyTitle": "No archived tasks",
+      "tableLabel": "Archived task list",
+      "readOnly": "Read-only: they cannot be edited or deleted",
+      "loadErrorTitle": "Could not load the archived tasks",
+      "emptyText": "Completed tasks you archive show up here. Unarchiving returns the task to the list without changing its status.",
+      "seeTasks": "View tasks",
+      "noResultsTitle": "Nothing in the archive",
+      "noResultsText": "No archived task matches “{search}”.",
+      "clearSearch": "Clear search",
+      "count": "{count, plural, one {# archived task} other {# archived tasks}}"
     },
     "dialogs": {
       "delete": {
@@ -183,10 +224,14 @@
       "started": "Task started",
       "completed": "Task completed",
       "cancelled": "Task cancelled",
-      "actionFailed": "The action could not be completed"
+      "actionFailed": "The action could not be completed",
+      "saved": "Changes saved"
     },
     "dueDate": {
       "overdue": "{date} · overdue"
+    },
+    "edit": {
+      "title": "Edit task"
     }
   },
   "validation": {
@@ -199,6 +244,10 @@
     },
     "priority": {
       "required": "Choose a priority."
+    },
+    "dueDate": {
+      "incomplete": "Fill in the date and time, or clear the field.",
+      "invalid": "The due date is not a valid date."
     }
   },
   "errors": {

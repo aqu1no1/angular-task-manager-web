@@ -1,6 +1,7 @@
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { Router } from '@angular/router';
 
 import { errorInterceptor } from '@core/interceptors/error.interceptor';
 import { ToastService } from '@core/notifications/toast.service';
@@ -95,6 +96,19 @@ describe('TaskCommands', () => {
     toasts.runAction(toast.id);
 
     expect(http.match('/api/tasks/a/unarchive')).toHaveLength(1);
+  });
+
+  it('desarquivar oferece Ver, que abre a tarefa', () => {
+    const { commands, http, toasts } = setup();
+    const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    commands.request('unarchive', task);
+    http.expectOne('/api/tasks/a/unarchive').flush(task);
+
+    const [toast] = toasts.toasts();
+    expect(toast.action?.label).toBe('Ver');
+    toasts.runAction(toast.id);
+
+    expect(navigate).toHaveBeenCalledWith(['/tasks', 'a']);
   });
 
   it('409 mostra o texto do catálogo e avisa para recarregar', () => {

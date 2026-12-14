@@ -12,7 +12,8 @@
       "retry": "Reintentar",
       "clearFilters": "Limpiar filtros",
       "moreActions": "Más acciones",
-      "close": "Cerrar"
+      "close": "Cerrar",
+      "view": "Ver"
     },
     "optional": "opcional",
     "saving": "Guardando…",
@@ -24,7 +25,9 @@
       "previous": "Página anterior",
       "next": "Página siguiente",
       "page": "Página {page}"
-    }
+    },
+    "yes": "Sí",
+    "no": "No"
   },
   "nav": {
     "menu": "Menú",
@@ -34,7 +37,8 @@
     "newTask": "Nueva tarea",
     "language": "Idioma",
     "main": "Principal",
-    "languageCurrent": "Idioma: {name}"
+    "languageCurrent": "Idioma: {name}",
+    "breadcrumb": "Ruta de navegación"
   },
   "language": {
     "pt-BR": "Português (Brasil)",
@@ -71,7 +75,8 @@
       "subtitle": "Vamos a lo que importa hoy.",
       "quickCreate": {
         "placeholder": "Título de la nueva tarea",
-        "submit": "Crear"
+        "submit": "Crear",
+        "label": "Crear tarea rápida"
       },
       "overview": "Resumen",
       "overviewCompleted": "{completed} de {total} tareas activas completadas",
@@ -81,7 +86,15 @@
       "seeAll": "Ver todas",
       "lastCompleted": "Completada por última vez:",
       "emptyTitle": "Aún no hay tareas",
-      "emptyText": "Crea la primera tarea para ver aquí el resumen, los vencimientos y lo que requiere atención."
+      "emptyText": "Crea la primera tarea para ver aquí el resumen, los vencimientos y lo que requiere atención.",
+      "start": "¿Empezamos?",
+      "loading": "Cargando resumen",
+      "summaryErrorTitle": "No se pudo cargar el resumen",
+      "blockError": "No se pudo cargar esta sección.",
+      "attentionEmpty": "Ninguna tarea atrasada.",
+      "upcomingEmpty": "Ningún vencimiento próximo.",
+      "overdue": "Atrasadas",
+      "overviewCancelled": "{count, plural, one {# cancelada} other {# canceladas}}"
     },
     "list": {
       "title": "Tareas",
@@ -131,7 +144,10 @@
       "description": "Descripción",
       "priority": "Prioridad",
       "dueDate": "Vencimiento",
-      "statusHint": "El estado cambia con las acciones de la tarea, no aquí."
+      "statusHint": "El estado cambia con las acciones de la tarea, no aquí.",
+      "descriptionPlaceholder": "Detalles de la tarea",
+      "saveFailed": "No se pudo guardar",
+      "saveFailedTitle": "No se pudo guardar."
     },
     "lifecycle": {
       "title": "Ciclo de vida",
@@ -139,7 +155,17 @@
       "current": "Etapa actual y próximas transiciones posibles.",
       "finalStates": "Completada y Cancelada son estados finales.",
       "onlyCompletedArchive": "Solo se pueden archivar las tareas completadas.",
-      "serverDate": "La fecha de finalización la registra el servidor."
+      "serverDate": "La fecha de finalización la registra el servidor.",
+      "pendingOrInProgress": "Pendiente o en curso",
+      "currentCreatedAt": "Etapa actual · creada el {date}",
+      "createdAt": "Creada el {date}",
+      "completedAt": "Completada el {date}",
+      "currentStep": "Etapa actual",
+      "optional": "Opcional",
+      "final": "final",
+      "finalState": "Estado final",
+      "serverDefined": "Fecha definida por el servidor",
+      "archiveLater": "Archivar estará disponible cuando la tarea esté completada."
     },
     "detail": {
       "title": "Tarea",
@@ -151,13 +177,28 @@
       "completedAt": "Completada",
       "archived": "Archivada",
       "readOnly": "Solo lectura. Las tareas archivadas no se pueden editar, cambiar de estado ni eliminar.",
-      "cancelledFinal": "Cancelada es un estado final: solo se puede eliminar."
+      "cancelledFinal": "Cancelada es un estado final: solo se puede eliminar.",
+      "loading": "Cargando tarea",
+      "notFoundTitle": "Tarea no encontrada",
+      "loadErrorTitle": "No se pudo cargar la tarea",
+      "dueAt": "Vence {date}",
+      "noDescription": "Sin descripción",
+      "completedFinal": "Una tarea completada no se puede editar ni cambiar de estado. Archívala para quitarla de la lista principal."
     },
     "archived": {
       "title": "Archivadas",
       "subtitle": "Tareas completadas que salieron de la lista principal. Desarchivar no cambia el estado.",
       "search": "Buscar archivadas",
-      "emptyTitle": "No hay tareas archivadas"
+      "emptyTitle": "No hay tareas archivadas",
+      "tableLabel": "Lista de tareas archivadas",
+      "readOnly": "Solo lectura: no se pueden editar ni eliminar",
+      "loadErrorTitle": "No se pudieron cargar las archivadas",
+      "emptyText": "Las tareas completadas que archives aparecen aquí. Desarchivar devuelve la tarea a la lista sin cambiar el estado.",
+      "seeTasks": "Ver tareas",
+      "noResultsTitle": "Nada en las archivadas",
+      "noResultsText": "Ninguna tarea archivada coincide con “{search}”.",
+      "clearSearch": "Limpiar búsqueda",
+      "count": "{count, plural, one {# tarea archivada} other {# tareas archivadas}}"
     },
     "dialogs": {
       "delete": {
@@ -183,10 +224,14 @@
       "started": "Tarea iniciada",
       "completed": "Tarea completada",
       "cancelled": "Tarea cancelada",
-      "actionFailed": "No se pudo completar la acción"
+      "actionFailed": "No se pudo completar la acción",
+      "saved": "Cambios guardados"
     },
     "dueDate": {
       "overdue": "{date} · atrasada"
+    },
+    "edit": {
+      "title": "Editar tarea"
     }
   },
   "validation": {
@@ -199,6 +244,10 @@
     },
     "priority": {
       "required": "Elige una prioridad."
+    },
+    "dueDate": {
+      "incomplete": "Completa la fecha y la hora, o limpia el campo.",
+      "invalid": "El vencimiento no es una fecha válida."
     }
   },
   "errors": {

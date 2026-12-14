@@ -36,7 +36,7 @@ function oneOf<T extends string>(values: readonly T[], value: string | null): T 
   return value !== null && (values as readonly string[]).includes(value) ? (value as T) : null;
 }
 
-function positiveInt(value: string | null): number {
+export function positiveInt(value: string | null): number {
   const number = Number(value);
   return Number.isInteger(number) && number >= 1 ? number : DEFAULT_FILTERS.page;
 }

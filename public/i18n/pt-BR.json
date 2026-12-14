@@ -12,7 +12,8 @@
       "retry": "Tentar novamente",
       "clearFilters": "Limpar filtros",
       "moreActions": "Mais ações",
-      "close": "Fechar"
+      "close": "Fechar",
+      "view": "Ver"
     },
     "optional": "opcional",
     "saving": "Salvando…",
@@ -24,7 +25,9 @@
       "previous": "Página anterior",
       "next": "Próxima página",
       "page": "Página {page}"
-    }
+    },
+    "yes": "Sim",
+    "no": "Não"
   },
   "nav": {
     "menu": "Menu",
@@ -34,7 +37,8 @@
     "newTask": "Nova tarefa",
     "language": "Idioma",
     "main": "Principal",
-    "languageCurrent": "Idioma: {name}"
+    "languageCurrent": "Idioma: {name}",
+    "breadcrumb": "Trilha"
   },
   "language": {
     "pt-BR": "Português (Brasil)",
@@ -71,7 +75,8 @@
       "subtitle": "Vamos ao que importa hoje.",
       "quickCreate": {
         "placeholder": "Título da nova tarefa",
-        "submit": "Criar"
+        "submit": "Criar",
+        "label": "Criar tarefa rápida"
       },
       "overview": "Visão geral",
       "overviewCompleted": "{completed} de {total} tarefas ativas concluídas",
@@ -81,7 +86,15 @@
       "seeAll": "Ver todas",
       "lastCompleted": "Concluída por último:",
       "emptyTitle": "Nenhuma tarefa ainda",
-      "emptyText": "Crie a primeira tarefa para ver o resumo, os prazos e o que precisa de atenção aqui."
+      "emptyText": "Crie a primeira tarefa para ver o resumo, os prazos e o que precisa de atenção aqui.",
+      "start": "Vamos começar?",
+      "loading": "Carregando resumo",
+      "summaryErrorTitle": "Não foi possível carregar o resumo",
+      "blockError": "Não foi possível carregar este bloco.",
+      "attentionEmpty": "Nenhuma tarefa atrasada.",
+      "upcomingEmpty": "Nenhum prazo pela frente.",
+      "overdue": "Atrasadas",
+      "overviewCancelled": "{count, plural, one {# cancelada} other {# canceladas}}"
     },
     "list": {
       "title": "Tarefas",
@@ -131,7 +144,10 @@
       "description": "Descrição",
       "priority": "Prioridade",
       "dueDate": "Prazo",
-      "statusHint": "O status muda pelas ações da tarefa, não aqui."
+      "statusHint": "O status muda pelas ações da tarefa, não aqui.",
+      "descriptionPlaceholder": "Detalhes da tarefa",
+      "saveFailed": "Não foi possível salvar",
+      "saveFailedTitle": "Não foi possível salvar."
     },
     "lifecycle": {
       "title": "Ciclo de vida",
@@ -139,7 +155,17 @@
       "current": "Etapa atual e próximas transições possíveis.",
       "finalStates": "Concluída e Cancelada são estados finais.",
       "onlyCompletedArchive": "Só tarefas concluídas podem ser arquivadas.",
-      "serverDate": "A data de conclusão é registrada pelo servidor."
+      "serverDate": "A data de conclusão é registrada pelo servidor.",
+      "pendingOrInProgress": "Pendente ou em andamento",
+      "currentCreatedAt": "Etapa atual · criada em {date}",
+      "createdAt": "Criada em {date}",
+      "completedAt": "Concluída em {date}",
+      "currentStep": "Etapa atual",
+      "optional": "Opcional",
+      "final": "final",
+      "finalState": "Estado final",
+      "serverDefined": "Data definida pelo servidor",
+      "archiveLater": "Arquivar fica disponível depois que a tarefa for concluída."
     },
     "detail": {
       "title": "Tarefa",
@@ -151,13 +177,28 @@
       "completedAt": "Concluída em",
       "archived": "Arquivada",
       "readOnly": "Somente leitura. Tarefas arquivadas não podem ser editadas, mudar de status nem ser excluídas.",
-      "cancelledFinal": "Cancelada é um estado final: só é possível excluir."
+      "cancelledFinal": "Cancelada é um estado final: só é possível excluir.",
+      "loading": "Carregando tarefa",
+      "notFoundTitle": "Tarefa não encontrada",
+      "loadErrorTitle": "Não foi possível carregar a tarefa",
+      "dueAt": "Prazo {date}",
+      "noDescription": "Sem descrição",
+      "completedFinal": "Tarefa concluída não pode ser editada nem mudar de status. Arquive para tirá-la da lista principal."
     },
     "archived": {
       "title": "Arquivadas",
       "subtitle": "Tarefas concluídas que saíram da lista principal. Desarquivar não altera o status.",
       "search": "Buscar arquivadas",
-      "emptyTitle": "Nenhuma tarefa arquivada"
+      "emptyTitle": "Nenhuma tarefa arquivada",
+      "tableLabel": "Lista de tarefas arquivadas",
+      "readOnly": "Somente leitura: não podem ser editadas nem excluídas",
+      "loadErrorTitle": "Não foi possível carregar as arquivadas",
+      "emptyText": "Tarefas concluídas que você arquivar aparecem aqui. Desarquivar devolve a tarefa para a lista sem mudar o status.",
+      "seeTasks": "Ver tarefas",
+      "noResultsTitle": "Nada nas arquivadas",
+      "noResultsText": "Nenhuma tarefa arquivada corresponde a “{search}”.",
+      "clearSearch": "Limpar busca",
+      "count": "{count, plural, one {# tarefa arquivada} other {# tarefas arquivadas}}"
     },
     "dialogs": {
       "delete": {
@@ -183,10 +224,14 @@
       "started": "Tarefa iniciada",
       "completed": "Tarefa concluída",
       "cancelled": "Tarefa cancelada",
-      "actionFailed": "Não foi possível concluir a ação"
+      "actionFailed": "Não foi possível concluir a ação",
+      "saved": "Alterações salvas"
     },
     "dueDate": {
       "overdue": "{date} · atrasada"
+    },
+    "edit": {
+      "title": "Editar tarefa"
     }
   },
   "validation": {
@@ -199,6 +244,10 @@
     },
     "priority": {
       "required": "Escolha uma prioridade."
+    },
+    "dueDate": {
+      "incomplete": "Preencha a data e a hora, ou limpe o campo.",
+      "invalid": "O prazo não é uma data válida."
     }
   },
   "errors": {
