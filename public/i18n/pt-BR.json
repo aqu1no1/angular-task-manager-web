@@ -75,7 +75,8 @@
       "subtitle": "Vamos ao que importa hoje.",
       "quickCreate": {
         "placeholder": "Título da nova tarefa",
-        "submit": "Criar"
+        "submit": "Criar",
+        "label": "Criar tarefa rápida"
       },
       "overview": "Visão geral",
       "overviewCompleted": "{completed} de {total} tarefas ativas concluídas",
@@ -85,7 +86,15 @@
       "seeAll": "Ver todas",
       "lastCompleted": "Concluída por último:",
       "emptyTitle": "Nenhuma tarefa ainda",
-      "emptyText": "Crie a primeira tarefa para ver o resumo, os prazos e o que precisa de atenção aqui."
+      "emptyText": "Crie a primeira tarefa para ver o resumo, os prazos e o que precisa de atenção aqui.",
+      "start": "Vamos começar?",
+      "loading": "Carregando resumo",
+      "summaryErrorTitle": "Não foi possível carregar o resumo",
+      "blockError": "Não foi possível carregar este bloco.",
+      "attentionEmpty": "Nenhuma tarefa atrasada.",
+      "upcomingEmpty": "Nenhum prazo pela frente.",
+      "overdue": "Atrasadas",
+      "overviewCancelled": "{count, plural, one {# cancelada} other {# canceladas}}"
     },
     "list": {
       "title": "Tarefas",

@@ -5,6 +5,7 @@ import { Title } from '@angular/platform-browser';
 import { TitleStrategy, provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 
+import { TimeProvider } from '@core/time/time-provider';
 import { translocoTesting } from '@testing/i18n';
 import { routes } from './app.routes';
 import { TranslatedTitleStrategy } from '@core/i18n/translated-title-strategy';
@@ -17,13 +18,14 @@ describe('app routes', () => {
         provideHttpClient(),
         provideHttpClientTesting(),
         provideRouter(routes, withComponentInputBinding()),
+        { provide: TimeProvider, useValue: { now: () => new Date(2026, 9, 22, 9) } },
         { provide: TitleStrategy, useExisting: TranslatedTitleStrategy },
       ],
     });
   });
 
   it.each([
-    ['/', 'Início'],
+    ['/', 'Bom dia. Vamos ao que importa hoje.'],
     ['/tasks', 'Tarefas'],
     ['/tasks/new', 'Nova tarefa'],
     ['/tasks/archived', 'Arquivadas'],

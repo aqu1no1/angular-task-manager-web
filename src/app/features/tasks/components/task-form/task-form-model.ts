@@ -16,10 +16,18 @@ export type TaskFormGroup = FormGroup<{
   dueDate: FormControl<string | null>;
 }>;
 
-export function titleValidator(control: AbstractControl<string>): ValidationErrors | null {
-  const length = control.value.trim().length;
+function titleErrors(title: string): ValidationErrors | null {
+  const length = title.trim().length;
   if (length === 0) return { required: true };
   return length < TITLE_MIN_LENGTH || length > TITLE_MAX_LENGTH ? { length: true } : null;
+}
+
+export function titleValidator(control: AbstractControl<string>): ValidationErrors | null {
+  return titleErrors(control.value);
+}
+
+export function titleErrorKey(title: string): string {
+  return errorKey('title', titleErrors(title));
 }
 
 export function descriptionValidator(control: AbstractControl<string>): ValidationErrors | null {
