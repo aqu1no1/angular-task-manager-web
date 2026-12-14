@@ -24,7 +24,9 @@
       "previous": "Previous page",
       "next": "Next page",
       "page": "Page {page}"
-    }
+    },
+    "yes": "Yes",
+    "no": "No"
   },
   "nav": {
     "menu": "Menu",
@@ -34,7 +36,8 @@
     "newTask": "New task",
     "language": "Language",
     "main": "Main",
-    "languageCurrent": "Language: {name}"
+    "languageCurrent": "Language: {name}",
+    "breadcrumb": "Breadcrumb"
   },
   "language": {
     "pt-BR": "Português (Brasil)",
@@ -143,7 +146,16 @@
       "finalStates": "Completed and Cancelled are final states.",
       "onlyCompletedArchive": "Only completed tasks can be archived.",
       "serverDate": "The completion date is recorded by the server.",
-      "pendingOrInProgress": "Pending or in progress"
+      "pendingOrInProgress": "Pending or in progress",
+      "currentCreatedAt": "Current step · created on {date}",
+      "createdAt": "Created on {date}",
+      "completedAt": "Completed on {date}",
+      "currentStep": "Current step",
+      "optional": "Optional",
+      "final": "final",
+      "finalState": "Final state",
+      "serverDefined": "Date set by the server",
+      "archiveLater": "Archiving becomes available once the task is completed."
     },
     "detail": {
       "title": "Task",
@@ -155,7 +167,13 @@
       "completedAt": "Completed",
       "archived": "Archived",
       "readOnly": "Read only. Archived tasks cannot be edited, change status or be deleted.",
-      "cancelledFinal": "Cancelled is a final state: it can only be deleted."
+      "cancelledFinal": "Cancelled is a final state: it can only be deleted.",
+      "loading": "Loading task",
+      "notFoundTitle": "Task not found",
+      "loadErrorTitle": "Could not load the task",
+      "dueAt": "Due {date}",
+      "noDescription": "No description",
+      "completedFinal": "A completed task cannot be edited or change status. Archive it to remove it from the main list."
     },
     "archived": {
       "title": "Archived",

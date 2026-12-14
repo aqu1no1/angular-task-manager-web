@@ -24,7 +24,9 @@
       "previous": "Página anterior",
       "next": "Próxima página",
       "page": "Página {page}"
-    }
+    },
+    "yes": "Sim",
+    "no": "Não"
   },
   "nav": {
     "menu": "Menu",
@@ -34,7 +36,8 @@
     "newTask": "Nova tarefa",
     "language": "Idioma",
     "main": "Principal",
-    "languageCurrent": "Idioma: {name}"
+    "languageCurrent": "Idioma: {name}",
+    "breadcrumb": "Trilha"
   },
   "language": {
     "pt-BR": "Português (Brasil)",
@@ -143,7 +146,16 @@
       "finalStates": "Concluída e Cancelada são estados finais.",
       "onlyCompletedArchive": "Só tarefas concluídas podem ser arquivadas.",
       "serverDate": "A data de conclusão é registrada pelo servidor.",
-      "pendingOrInProgress": "Pendente ou em andamento"
+      "pendingOrInProgress": "Pendente ou em andamento",
+      "currentCreatedAt": "Etapa atual · criada em {date}",
+      "createdAt": "Criada em {date}",
+      "completedAt": "Concluída em {date}",
+      "currentStep": "Etapa atual",
+      "optional": "Opcional",
+      "final": "final",
+      "finalState": "Estado final",
+      "serverDefined": "Data definida pelo servidor",
+      "archiveLater": "Arquivar fica disponível depois que a tarefa for concluída."
     },
     "detail": {
       "title": "Tarefa",
@@ -155,7 +167,13 @@
       "completedAt": "Concluída em",
       "archived": "Arquivada",
       "readOnly": "Somente leitura. Tarefas arquivadas não podem ser editadas, mudar de status nem ser excluídas.",
-      "cancelledFinal": "Cancelada é um estado final: só é possível excluir."
+      "cancelledFinal": "Cancelada é um estado final: só é possível excluir.",
+      "loading": "Carregando tarefa",
+      "notFoundTitle": "Tarefa não encontrada",
+      "loadErrorTitle": "Não foi possível carregar a tarefa",
+      "dueAt": "Prazo {date}",
+      "noDescription": "Sem descrição",
+      "completedFinal": "Tarefa concluída não pode ser editada nem mudar de status. Arquive para tirá-la da lista principal."
     },
     "archived": {
       "title": "Arquivadas",
