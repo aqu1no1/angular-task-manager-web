@@ -12,7 +12,8 @@
       "retry": "Reintentar",
       "clearFilters": "Limpiar filtros",
       "moreActions": "Más acciones",
-      "close": "Cerrar"
+      "close": "Cerrar",
+      "view": "Ver"
     },
     "optional": "opcional",
     "saving": "Guardando…",
@@ -179,7 +180,16 @@
       "title": "Archivadas",
       "subtitle": "Tareas completadas que salieron de la lista principal. Desarchivar no cambia el estado.",
       "search": "Buscar archivadas",
-      "emptyTitle": "No hay tareas archivadas"
+      "emptyTitle": "No hay tareas archivadas",
+      "tableLabel": "Lista de tareas archivadas",
+      "readOnly": "Solo lectura: no se pueden editar ni eliminar",
+      "loadErrorTitle": "No se pudieron cargar las archivadas",
+      "emptyText": "Las tareas completadas que archives aparecen aquí. Desarchivar devuelve la tarea a la lista sin cambiar el estado.",
+      "seeTasks": "Ver tareas",
+      "noResultsTitle": "Nada en las archivadas",
+      "noResultsText": "Ninguna tarea archivada coincide con “{search}”.",
+      "clearSearch": "Limpiar búsqueda",
+      "count": "{count, plural, one {# tarea archivada} other {# tareas archivadas}}"
     },
     "dialogs": {
       "delete": {
