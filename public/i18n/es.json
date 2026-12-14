@@ -205,10 +205,14 @@
       "started": "Tarea iniciada",
       "completed": "Tarea completada",
       "cancelled": "Tarea cancelada",
-      "actionFailed": "No se pudo completar la acción"
+      "actionFailed": "No se pudo completar la acción",
+      "saved": "Cambios guardados"
     },
     "dueDate": {
       "overdue": "{date} · atrasada"
+    },
+    "edit": {
+      "title": "Editar tarea"
     }
   },
   "validation": {
