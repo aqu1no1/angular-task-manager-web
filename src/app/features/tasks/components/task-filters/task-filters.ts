@@ -7,6 +7,7 @@ import {
   input,
   linkedSignal,
   output,
+  signal,
 } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
@@ -20,7 +21,9 @@ import {
 } from '@features/tasks/data-access/task-query-params';
 import { TASK_STATUSES, TaskPriority, TaskStatus } from '@features/tasks/models/task';
 import { TaskSummary } from '@features/tasks/models/task-summary';
+import { Button } from '@shared/ui/button/button';
 import { Checkbox } from '@shared/ui/checkbox/checkbox';
+import { Icon } from '@shared/ui/icon/icon';
 import { SearchField } from '@shared/ui/search-field/search-field';
 import { Select, SelectOption } from '@shared/ui/select/select';
 import { TabOption, Tabs } from '@shared/ui/tabs/tabs';
@@ -47,6 +50,9 @@ const SUMMARY_KEYS: Record<TaskStatus, keyof TaskSummary> = {
  * digitar por 300 ms antes de emitir. Os contadores das abas vêm do resumo da
  * API e somem enquanto ele não chega.
  *
+ * Abaixo de 1024 px, prioridade, "Somente atrasadas" e ordenação ficam atrás
+ * do botão Filtros, que mostra quantos filtros estão ativos.
+ *
  * @example
  * ```html
  * <app-task-filters [filters]="store.filters()" [summary]="store.summary()" (changed)="store.update($event)" />
@@ -54,7 +60,7 @@ const SUMMARY_KEYS: Record<TaskStatus, keyof TaskSummary> = {
  */
 @Component({
   selector: 'app-task-filters',
-  imports: [Checkbox, SearchField, Select, Tabs, TranslocoPipe],
+  imports: [Button, Checkbox, Icon, SearchField, Select, Tabs, TranslocoPipe],
   host: { class: 'flex flex-col gap-6' },
   template: `
     <app-tabs
@@ -66,30 +72,51 @@ const SUMMARY_KEYS: Record<TaskStatus, keyof TaskSummary> = {
     />
     <div class="flex flex-wrap items-center gap-2">
       <app-search-field
-        class="flex-[1_1_320px]"
+        class="flex-[1_1_320px] max-lg:flex-[1_1_160px]"
         [label]="'tasks.list.searchLabel' | transloco"
         [placeholder]="'tasks.list.search' | transloco"
         [maxLength]="searchMaxLength"
         [value]="search()"
         (valueChange)="onSearch($event)"
       />
-      <app-select
-        [label]="'tasks.list.priority' | transloco"
-        [options]="priorityOptions()"
-        [value]="filters().priority ?? all"
-        (valueChange)="onPriority($event)"
-      />
-      <app-checkbox
-        [label]="'tasks.list.onlyOverdue' | transloco"
-        [checked]="filters().overdue"
-        (checkedChange)="changed.emit({ overdue: $event })"
-      />
-      <app-select
-        [label]="'tasks.list.sortLabel' | transloco"
-        [options]="sortOptions()"
-        [value]="filters().sort"
-        (valueChange)="changed.emit({ sort: $any($event) })"
-      />
+      <button
+        appButton
+        type="button"
+        variant="secondary"
+        class="lg:hidden"
+        aria-controls="task-more-filters"
+        [attr.aria-expanded]="expanded()"
+        (click)="expanded.set(!expanded())"
+      >
+        <app-icon name="filter" />
+        {{ 'tasks.list.filters' | transloco }}
+        @if (activeFilters() > 0) {
+          <span>· {{ activeFilters() }}</span>
+        }
+      </button>
+      <div
+        id="task-more-filters"
+        class="flex flex-wrap items-center gap-2 max-lg:basis-full lg:contents"
+        [class]="expanded() ? '' : 'max-lg:hidden'"
+      >
+        <app-select
+          [label]="'tasks.list.priority' | transloco"
+          [options]="priorityOptions()"
+          [value]="filters().priority ?? all"
+          (valueChange)="onPriority($event)"
+        />
+        <app-checkbox
+          [label]="'tasks.list.onlyOverdue' | transloco"
+          [checked]="filters().overdue"
+          (checkedChange)="changed.emit({ overdue: $event })"
+        />
+        <app-select
+          [label]="'tasks.list.sortLabel' | transloco"
+          [options]="sortOptions()"
+          [value]="filters().sort"
+          (valueChange)="changed.emit({ sort: $any($event) })"
+        />
+      </div>
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -111,6 +138,10 @@ export class TaskFilters {
   protected readonly all = ALL;
   protected readonly searchMaxLength = SEARCH_MAX_LENGTH;
   protected readonly search = linkedSignal(() => this.filters().search);
+  protected readonly expanded = signal(false);
+  protected readonly activeFilters = computed(
+    () => Number(this.filters().priority !== null) + Number(this.filters().overdue),
+  );
 
   protected readonly tabs = computed<TabOption[]>(() => {
     this.translation();

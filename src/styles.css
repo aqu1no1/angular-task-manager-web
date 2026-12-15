@@ -105,7 +105,8 @@
   }
 
   [data-drawer]:hover [data-drawer-label],
-  [data-drawer]:focus-within [data-drawer-label] {
+  [data-drawer]:focus-within [data-drawer-label],
+  [data-sheet] [data-drawer-label] {
     opacity: 1;
     transform: none;
     transition-delay: 80ms;

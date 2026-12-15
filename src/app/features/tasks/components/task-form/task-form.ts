@@ -19,6 +19,7 @@ import { ApiError } from '@core/http/api-error';
 import { PriorityIndicator } from '@features/tasks/components/priority-indicator/priority-indicator';
 import { TASK_PRIORITIES, Task } from '@features/tasks/models/task';
 import { CreateTaskRequest } from '@features/tasks/models/task-requests';
+import { PHONE_BOTTOM_BAR, PHONE_BOTTOM_BAR_SPACE } from '@layout/bottom-bar/bottom-bar';
 import { Alert } from '@shared/ui/alert/alert';
 import { Button } from '@shared/ui/button/button';
 import { DateTimeField } from '@shared/ui/date-time-field/date-time-field';
@@ -44,6 +45,8 @@ import {
  * `problem`. Um 400 marca os campos recusados; em qualquer erro, o que foi
  * digitado continua na tela. `hasChanges()` diz se algo mudou em relação ao
  * início, para quem precisa confirmar antes de sair.
+ *
+ * Abaixo de 640 px, Cancelar e Salvar ficam fixos no rodapé da tela.
  *
  * @example
  * ```html
@@ -72,7 +75,7 @@ import {
   host: { class: 'block' },
   template: `
     <form class="flex flex-col" novalidate [formGroup]="form" (ngSubmit)="submit()">
-      <div class="flex flex-col gap-6 p-6">
+      <div class="flex flex-col gap-6 p-6 max-sm:px-4" [class]="bottomBarSpace">
         @if (problem(); as error) {
           <app-alert [problem]="error" [title]="'tasks.form.saveFailedTitle' | transloco" />
         }
@@ -110,11 +113,12 @@ import {
       </div>
       <div
         class="flex flex-wrap justify-end gap-2 rounded-b-card border-t border-line-soft bg-[#FAFAFB] px-6 py-4"
+        [class]="bottomBar"
       >
         <button appButton type="button" variant="secondary" (click)="cancelled.emit()">
           {{ 'common.actions.cancel' | transloco }}
         </button>
-        <button appButton type="submit" [loading]="saving()">
+        <button appButton type="submit" class="max-sm:flex-1" [loading]="saving()">
           {{ saving() ? ('common.saving' | transloco) : submitLabel() }}
         </button>
       </div>
@@ -142,6 +146,8 @@ export class TaskForm {
   readonly cancelled = output<void>();
 
   protected readonly form = createTaskForm();
+  protected readonly bottomBar = PHONE_BOTTOM_BAR;
+  protected readonly bottomBarSpace = PHONE_BOTTOM_BAR_SPACE;
   protected readonly titleMax = TITLE_MAX_LENGTH;
   protected readonly descriptionMax = DESCRIPTION_MAX_LENGTH;
   private readonly events = toSignal(this.form.events);

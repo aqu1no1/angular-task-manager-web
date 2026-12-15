@@ -13,9 +13,9 @@ const BASE =
   'inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap transition-colors select-none';
 
 const SIZES: Record<ButtonSize, string> = {
-  md: 'h-10 px-4 rounded-field text-body',
-  sm: 'h-8 px-3 rounded-sm text-support',
-  icon: 'size-8 rounded-sm',
+  md: 'h-10 px-4 rounded-field text-body max-sm:h-11',
+  sm: 'h-8 px-3 rounded-sm text-support max-sm:h-11',
+  icon: 'size-8 rounded-sm max-sm:size-11',
 };
 
 const VARIANTS: Record<ButtonVariant, string> = {
@@ -78,7 +78,7 @@ const DISABLED = 'cursor-not-allowed border-transparent bg-disabled text-ink-3';
 export class Button {
   /** Estilo do botão; `danger` tem borda e `danger-solid` é preenchido. @default 'primary' */
   readonly variant = input<ButtonVariant>('primary');
-  /** `md` (40 px), `sm` (32 px, linhas da tabela) ou `icon` (32 × 32). @default 'md' */
+  /** `md` (40 px), `sm` (32 px, linhas da tabela) ou `icon` (32 × 32); no celular, todos têm 44 px. @default 'md' */
   readonly size = input<ButtonSize>('md');
   /** Mostra o spinner, marca `aria-busy` e bloqueia novos cliques. @default false */
   readonly loading = input(false, { transform: booleanAttribute });

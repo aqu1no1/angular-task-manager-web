@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 
+import { MobileAppBar } from '@layout/header/mobile-app-bar/mobile-app-bar';
 import { Button } from '@shared/ui/button/button';
 import { Icon } from '@shared/ui/icon/icon';
 
@@ -20,9 +21,10 @@ import { Icon } from '@shared/ui/icon/icon';
  */
 @Component({
   selector: 'app-not-found',
-  imports: [Button, Icon, RouterLink, TranslocoPipe],
+  imports: [Button, Icon, MobileAppBar, RouterLink, TranslocoPipe],
   template: `
-    <main class="mx-auto flex max-w-6xl flex-col px-6 py-10 sm:px-12">
+    <app-mobile-app-bar [title]="'notFound.title' | transloco" />
+    <main class="mx-auto flex max-w-6xl flex-col px-4 py-6 sm:px-8 sm:py-10 lg:px-12">
       <section
         class="flex min-h-80 flex-col items-center justify-center gap-3.5 rounded-card border border-line bg-surface p-8 text-center"
       >

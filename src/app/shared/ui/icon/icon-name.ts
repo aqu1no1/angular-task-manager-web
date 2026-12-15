@@ -22,6 +22,8 @@ export const ICON_NAMES = [
   'clock',
   'chevron-left',
   'chevron-right',
+  'menu',
+  'filter',
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

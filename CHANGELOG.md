@@ -23,5 +23,6 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 - Edição da tarefa em um modal, pelo detalhe ou pelo menu da lista. Se a API recusar, o que foi digitado continua no formulário, e fechar com alterações pede confirmação.
 - Tarefas arquivadas em `/tasks/archived`, da concluída mais recente para a mais antiga, com busca, paginação e Desarquivar.
 - Início com saudação pelo horário, criação rápida, totais por status, visão geral, tarefas atrasadas, próximos prazos e a última concluída com Arquivar. Cada bloco carrega sozinho, então a falha de um não afeta os outros.
+- Layout para celular e tablet. Abaixo de 1024 px, o menu vira um trilho só com ícones, a coluna Prioridade sai da tabela, as abas viram chips e os filtros extras ficam no botão Filtros. Abaixo de 640 px, aparecem a barra superior com o painel de navegação, os cards no lugar das tabelas, as ações principais fixas no rodapé e os modais em tela cheia. No celular, os botões têm alvos de toque de 44 px.
 
 [unreleased]: https://github.com/aqu1no1/angular-task-manager-web/commits/main

@@ -1,9 +1,19 @@
-import { ChangeDetectionStrategy, Component, booleanAttribute, input, output } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  booleanAttribute,
+  computed,
+  input,
+  output,
+} from '@angular/core';
 
 import { FocusTrap } from './focus-trap';
 
 /**
  * Janela modal centralizada sobre um fundo escurecido.
+ *
+ * Abaixo de 640 px, o `dialog` ocupa a tela inteira; o `alertdialog` continua
+ * centralizado, porque é curto e só pede uma confirmação.
  *
  * Só existe no DOM enquanto `open` é verdadeiro. Ao abrir, leva o foco para o
  * elemento marcado com `data-autofocus` ou para o primeiro campo ou botão, e
@@ -27,6 +37,7 @@ import { FocusTrap } from './focus-trap';
       <div
         data-testid="modal-backdrop"
         class="fixed inset-0 z-40 flex items-center justify-center bg-ink/36 p-6"
+        [class]="kind() === 'dialog' ? 'max-sm:p-0' : ''"
         (click)="onBackdrop($event)"
       >
         <div
@@ -36,7 +47,7 @@ import { FocusTrap } from './focus-trap';
           [attr.aria-labelledby]="labelledBy() || null"
           [attr.aria-describedby]="describedBy() || null"
           class="flex max-h-full w-full flex-col overflow-y-auto rounded-modal bg-surface shadow-modal outline-none"
-          [class]="flush() ? '' : 'gap-4 p-6'"
+          [class]="panelClass()"
           [style.max-width]="width()"
           (keydown.escape)="onEscape($event)"
         >
@@ -62,6 +73,13 @@ export class Modal {
   readonly flush = input(false, { transform: booleanAttribute });
   /** Emite quando o usuário pede para fechar com `Esc` ou clique no fundo. */
   readonly closed = output<void>();
+
+  protected readonly panelClass = computed(() => {
+    const padding = this.flush() ? '' : 'gap-4 p-6';
+    const fullScreen =
+      this.kind() === 'dialog' ? 'max-sm:h-full max-sm:max-w-none! max-sm:rounded-none' : '';
+    return `${padding} ${fullScreen}`.trim();
+  });
 
   protected onBackdrop(event: MouseEvent): void {
     if (event.target === event.currentTarget) this.closed.emit();

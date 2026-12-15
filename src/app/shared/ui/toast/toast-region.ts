@@ -21,7 +21,7 @@ import { Toast } from './toast';
   imports: [Toast],
   host: {
     class:
-      'pointer-events-none fixed right-6 bottom-6 z-50 flex w-[calc(100%-3rem)] max-w-110 flex-col gap-3',
+      'pointer-events-none fixed right-6 bottom-6 z-50 flex w-[calc(100%-3rem)] max-w-110 flex-col gap-3 max-sm:right-4 max-sm:bottom-[calc(5.5rem+env(safe-area-inset-bottom))] max-sm:w-[calc(100%-2rem)]',
     role: 'region',
     '[attr.aria-label]': 'label()',
   },

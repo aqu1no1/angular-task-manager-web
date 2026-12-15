@@ -9,6 +9,7 @@ import { SEARCH_DEBOUNCE_MS } from '@features/tasks/components/task-filters/task
 import { ArchivedTasksStore } from '@features/tasks/data-access/archived-tasks.store';
 import { SEARCH_MAX_LENGTH } from '@features/tasks/data-access/task-query-params';
 import { pageRange } from '@features/tasks/models/page';
+import { MobileAppBar } from '@layout/header/mobile-app-bar/mobile-app-bar';
 import { Button } from '@shared/ui/button/button';
 import { EmptyState } from '@shared/ui/empty-state/empty-state';
 import { Icon } from '@shared/ui/icon/icon';
@@ -39,6 +40,7 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
     Button,
     EmptyState,
     Icon,
+    MobileAppBar,
     Pagination,
     RouterLink,
     SearchField,
@@ -47,8 +49,9 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
   ],
   providers: [ArchivedTasksStore],
   template: `
-    <main class="mx-auto flex max-w-6xl flex-col gap-6 px-6 pt-10 pb-12 sm:px-12">
-      <header class="flex flex-col gap-1.5">
+    <app-mobile-app-bar [title]="'tasks.archived.title' | transloco" />
+    <main class="mx-auto flex max-w-6xl flex-col gap-6 px-4 pt-6 pb-12 sm:px-8 sm:pt-10 lg:px-12">
+      <header class="flex flex-col gap-1.5 max-sm:sr-only">
         <h1 class="text-display tracking-[-0.02em]">{{ 'tasks.archived.title' | transloco }}</h1>
         <p class="text-ink-muted">{{ 'tasks.archived.subtitle' | transloco }}</p>
       </header>
@@ -141,10 +144,12 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
           }
           @case ('success') {
             @if (store.page(); as page) {
-              <div class="overflow-hidden rounded-card border border-line bg-surface">
+              <div
+                class="overflow-hidden rounded-card border border-line bg-surface max-sm:overflow-visible max-sm:border-0 max-sm:bg-transparent"
+              >
                 <app-archived-table [tasks]="page.items" />
                 <div
-                  class="flex min-h-14 flex-wrap items-center justify-between gap-3 border-t border-line-soft px-5 py-3"
+                  class="flex min-h-14 flex-wrap items-center justify-between gap-3 border-t border-line-soft px-5 py-3 max-sm:border-0 max-sm:px-0"
                 >
                   <span class="text-support text-ink-muted" data-testid="showing">
                     @if (page.totalPages > 1) {

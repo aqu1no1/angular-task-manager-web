@@ -11,7 +11,7 @@ import { Task } from '@features/tasks/models/task';
 import { Button } from '@shared/ui/button/button';
 
 export const TASK_GRID =
-  'grid grid-cols-[minmax(0,1fr)_150px_110px_170px_140px] items-center gap-4 px-5';
+  'grid grid-cols-[minmax(0,1fr)_140px_150px_120px] lg:grid-cols-[minmax(0,1fr)_150px_110px_170px_140px] items-center gap-4 px-5';
 
 /**
  * Linha da tabela de tarefas: título e descrição, status, prioridade,
@@ -19,7 +19,9 @@ export const TASK_GRID =
  *
  * O título leva ao detalhe da tarefa e, como a descrição, fica em uma linha
  * com reticências, com o texto inteiro na dica do navegador. Tarefas canceladas aparecem riscadas e em cinza; concluídas
- * e canceladas mostram o prazo no cinza claro.
+ * e canceladas mostram o prazo no cinza claro. Abaixo de 1024 px, a coluna
+ * Prioridade sai e a prioridade aparece embaixo do título, no lugar da
+ * descrição.
  *
  * A ação rápida depende do status: Iniciar, Concluir ou Arquivar; canceladas
  * não têm. As demais ficam no menu "Mais ações". A linha só pede a ação em
@@ -58,12 +60,17 @@ export const TASK_GRID =
           {{ task().title }}
         </span>
         @if (task().description) {
-          <span class="truncate text-support text-ink-3">{{ task().description }}</span>
+          <span class="truncate text-support text-ink-3 max-lg:hidden">{{
+            task().description
+          }}</span>
         }
+        <app-priority-indicator class="lg:hidden" [priority]="task().priority" />
       </a>
     </div>
     <div role="cell"><app-task-status-badge [status]="task().status" /></div>
-    <div role="cell"><app-priority-indicator [priority]="task().priority" /></div>
+    <div role="cell" class="max-lg:hidden">
+      <app-priority-indicator [priority]="task().priority" />
+    </div>
     <div role="cell">
       <app-due-date [date]="task().dueDate" [overdue]="task().isOverdue" [muted]="finished()" />
     </div>

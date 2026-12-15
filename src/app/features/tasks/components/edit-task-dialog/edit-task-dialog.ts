@@ -28,7 +28,8 @@ import { Modal } from '@shared/ui/modal/modal';
  * Começa com os dados da tarefa no momento em que abre. Um 400 ou 409 aparece
  * dentro do modal, que continua aberto com o que foi digitado. Fechar com
  * alterações, por Cancelar, X, `Esc` ou clique no fundo, pede confirmação.
- * Quem usa cria o componente ao abrir e o remove em `saved` ou `closed`.
+ * Quem usa cria o componente ao abrir e o remove em `saved` ou `closed`. No
+ * celular, ocupa a tela inteira, com o X à esquerda do título.
  *
  * @example
  * ```html
@@ -44,7 +45,9 @@ import { Modal } from '@shared/ui/modal/modal';
   host: { class: 'contents', '(window:beforeunload)': 'onBeforeUnload($event)' },
   template: `
     <app-modal open flush width="600px" labelledBy="edit-title" (closed)="close()">
-      <header class="flex items-start justify-between gap-4 px-6 pt-6">
+      <header
+        class="flex items-start justify-between gap-4 px-6 pt-6 max-sm:flex-row-reverse max-sm:justify-end max-sm:gap-2 max-sm:px-2 max-sm:pt-2"
+      >
         <div class="flex flex-col gap-1">
           <h2 id="edit-title" class="text-title">{{ 'tasks.edit.title' | transloco }}</h2>
           <p class="text-support text-ink-muted">{{ 'tasks.form.statusHint' | transloco }}</p>

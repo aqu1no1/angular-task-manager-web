@@ -102,6 +102,12 @@ import { IconName } from './icon-name';
           <path d="M5 9.5V20h14V9.5" />
           <path d="M10 20v-6h4v6" />
         }
+        @case ('menu') {
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        }
+        @case ('filter') {
+          <path d="M4 5h16l-6 7.5V19l-4-2v-4.5z" />
+        }
         @case ('globe') {
           <circle cx="12" cy="12" r="9" />
           <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
