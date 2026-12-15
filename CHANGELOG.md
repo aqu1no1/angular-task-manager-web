@@ -23,6 +23,5 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 - Edição da tarefa em um modal, pelo detalhe ou pelo menu da lista. Se a API recusar, o que foi digitado continua no formulário, e fechar com alterações pede confirmação.
 - Tarefas arquivadas em `/tasks/archived`, da concluída mais recente para a mais antiga, com busca, paginação e Desarquivar.
 - Início com saudação pelo horário, criação rápida, totais por status, visão geral, tarefas atrasadas, próximos prazos e a última concluída com Arquivar. Cada bloco carrega sozinho, então a falha de um não afeta os outros.
-- Testes E2E com Playwright e uma API simulada em memória: criar, filtrar e paginar, mudar o status pela lista e pelo detalhe, editar com 409, arquivar e desarquivar, excluir e trocar o idioma, além de conferir que nenhuma tela rola na horizontal no celular e no tablet. Rodam na CI em um job próprio.
 
 [unreleased]: https://github.com/aqu1no1/angular-task-manager-web/commits/main
