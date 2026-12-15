@@ -13,7 +13,7 @@ O plano é aprender Angular **escrevendo o código pessoalmente**, usando os doc
 - [x] **6. Criar `task-form`**: Reactive Forms e validações de interface.
 - [x] **7. Adicionar Signals e filtros**: estado da tela, loading e feedback de erro.
 - [x] **8. Adicionar testes Vitest**: componente, formulário e serviço HTTP simulado.
-- [ ] **9. Adicionar Playwright**: navegação e cadastro com API simulada.
+- [x] **9. Adicionar Playwright**: navegação e cadastro com API simulada.
 - [x] **10. Configurar Oxlint e Oxfmt**: comandos e verificações em CI.
 - [ ] **11. Adicionar Docker e CI**: build, quality, unit e E2E.
 - [ ] **12. Documentar CHANGELOG e release manual**: validar pipeline antes de publicar.

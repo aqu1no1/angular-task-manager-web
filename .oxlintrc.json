@@ -26,11 +26,17 @@
         "patterns": [
           {
             "group": ["../*", "../**"],
-            "message": "Use os aliases do tsconfig (@core, @shared, @layout, @features, @environments, @i18n, @testing) em vez de ../"
+            "message": "Use os aliases do tsconfig (@core, @shared, @layout, @features, @environments, @i18n, @testing, @e2e) em vez de ../"
           }
         ]
       }
     ]
   },
-  "ignorePatterns": ["dist/**", ".angular/**", "coverage/**"]
+  "ignorePatterns": [
+    "dist/**",
+    ".angular/**",
+    "coverage/**",
+    "test-results/**",
+    "playwright-report/**"
+  ]
 }

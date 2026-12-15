@@ -42,6 +42,21 @@
 
 As regras de negócio definitivas são impostas pela API .NET. O E2E valida que o frontend se comporta corretamente diante de sucesso e rejeição.
 
+## Como o E2E está montado
+
+- `playwright.config.ts` sobe o `ng serve` na porta 4321 e roda no Chromium, com o idioma `pt-BR` e o fuso de São Paulo.
+- `e2e/fixtures/tasks.ts` tem a `FakeTaskApi`: uma API em memória ligada por `page.route('**/api/**')` em todo teste. Ela aplica as mesmas regras da API .NET (transições de status, arquivar só concluídas, arquivadas somente leitura, validação do título) e devolve `ProblemDetails` com `code` nos erros. `seed()` cria os dados de cada teste, e `failNext()` força a próxima resposta de um endpoint, para cobrir 400, 409 e 500.
+- O projeto `desktop` (1280 px) roda todas as jornadas. Os projetos `tablet` (768 px) e `phone` (360 px) rodam só o `layout.spec.ts`, que confere que nenhuma tela rola na horizontal.
+- Imports pelo alias `@e2e/*`, declarado em `e2e/tsconfig.json`.
+
+```bash
+pnpm exec playwright install chromium   # uma vez
+pnpm test:e2e                           # todos os projetos
+pnpm test:e2e --project=desktop         # só as jornadas
+pnpm test:e2e:ui                        # modo interativo
+pnpm test:e2e:report                    # abre o último relatório
+```
+
 ## Dois modos de E2E
 
 1. **E2E com API simulada (primeiro passo):** usar `page.route()` ou fixtures para responder chamadas HTTP. É rápido e isolado, mas não testa o backend.

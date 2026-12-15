@@ -23,15 +23,16 @@ CHANGELOG.md
 
 ## Pipeline CI
 
-O `.github/workflows/ci.yml` roda em todo Pull Request e em push na `main`, com três jobs em paralelo:
+O `.github/workflows/ci.yml` roda em todo Pull Request e em push na `main`, com quatro jobs em paralelo:
 
 | Job | Comandos |
 |---|---|
 | Lint and format | `pnpm lint` (Oxlint, avisos viram erro) e `pnpm format:check` (Oxfmt) |
 | Unit tests | `pnpm test` (Vitest pelo builder `@angular/build:unit-test`) |
 | Build | `pnpm build` (inclui a checagem dos templates pelo compilador Angular) |
+| E2E | `tsc -p e2e/tsconfig.json` e `pnpm test:e2e` (Playwright no Chromium, com a API simulada) |
 
-Todos instalam com `pnpm install --frozen-lockfile` e Node 24. O job de E2E entra com o Playwright, na issue #20.
+Todos instalam com `pnpm install --frozen-lockfile` e Node 24. O E2E guarda os navegadores do Playwright em cache pela versão instalada e, quando falha, publica o relatório HTML como artefato por 7 dias.
 
 Visão completa planejada:
 
