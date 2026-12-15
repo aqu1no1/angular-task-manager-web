@@ -12,7 +12,10 @@
     "format:check": "oxfmt --check",
     "test": "ng test --watch=false",
     "test:watch": "ng test",
-    "test:coverage": "ng test --watch=false --coverage"
+    "test:coverage": "ng test --watch=false --coverage",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:report": "playwright show-report"
   },
   "dependencies": {
     "@angular/common": "^22.3.0",
@@ -30,7 +33,9 @@
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
+    "@playwright/test": "^1.66.0",
     "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^24.19.5",
     "jsdom": "^31.0.0",
     "oxfmt": "^0.81.0",
     "oxlint": "^1.96.0",
