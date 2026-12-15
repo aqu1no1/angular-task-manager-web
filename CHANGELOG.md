@@ -6,6 +6,8 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-14
+
 ### Added
 
 - Documentação inicial: stack, estrutura de pastas, configuração e contrato da API, estratégia de testes, CI e releases, telas e fluxos, e roadmap.
@@ -23,5 +25,7 @@ O formato é baseado no [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.
 - Edição da tarefa em um modal, pelo detalhe ou pelo menu da lista. Se a API recusar, o que foi digitado continua no formulário, e fechar com alterações pede confirmação.
 - Tarefas arquivadas em `/tasks/archived`, da concluída mais recente para a mais antiga, com busca, paginação e Desarquivar.
 - Início com saudação pelo horário, criação rápida, totais por status, visão geral, tarefas atrasadas, próximos prazos e a última concluída com Arquivar. Cada bloco carrega sozinho, então a falha de um não afeta os outros.
+- Imagem Docker com nginx, que serve o build de produção, devolve o `index.html` nas rotas da aplicação e encaminha `/api` para a API indicada em `API_URL`.
 
-[unreleased]: https://github.com/aqu1no1/angular-task-manager-web/commits/main
+[unreleased]: https://github.com/aqu1no1/angular-task-manager-web/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/aqu1no1/angular-task-manager-web/releases/tag/v0.1.0

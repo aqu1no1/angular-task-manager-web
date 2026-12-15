@@ -14,11 +14,15 @@ Front-end do Task Manager em Angular, consumindo a [API em ASP.NET Core](https:/
 
 **Tecnologias:** `Angular` · `TypeScript` · `Tailwind CSS` · `RxJS` · `Signals` · `Reactive Forms` · `Transloco` · `Vitest` · `Playwright` · `Oxlint` · `Oxfmt` · `PNPM` · `Docker`
 
-> **Status:** projeto Angular criado, com Tailwind, os tokens do design e as rotas das telas; as telas são construídas seguindo o [roadmap](docs/roadmap.md) e as [issues](https://github.com/aqu1no1/angular-task-manager-web/issues).
+> **Status:** versão `0.1.0`, com todas as telas do design 1.2.0, testes unitários e E2E, imagem Docker e release manual. O histórico está no [CHANGELOG](CHANGELOG.md).
 
 ## Demonstração
 
-> Ainda não há demonstração: o GIF (`docs/assets/demo.gif`, com largura `680`) entra quando a primeira tela estiver pronta. Até lá, as telas estão no [design do Task Manager](https://github.com/aqu1no1/designs/tree/main/task-manager) e descritas em [Telas e fluxos](docs/diagramas/telas-e-fluxos.md).
+<div align="center">
+  <img src="docs/assets/demo.gif" width="680" alt="Início, lista filtrada por status e busca, detalhe da tarefa concluída e arquivada" />
+</div>
+
+Gravado com dados simulados. As telas estão no [design do Task Manager](https://github.com/aqu1no1/designs/tree/main/task-manager) e descritas em [Telas e fluxos](docs/diagramas/telas-e-fluxos.md).
 
 ## Como executar
 
@@ -28,6 +32,16 @@ pnpm start          # http://localhost:4200
 ```
 
 > Precisa da [API](https://github.com/aqu1no1/dotnet-task-manager-api) rodando em `http://localhost:5186`; o proxy de desenvolvimento encaminha `/api` para ela. Os comandos de qualidade e testes estão em [Testes e comandos](docs/testes.md).
+
+### Com Docker
+
+```bash
+docker build -t angular-task-manager-web .
+docker run --rm -p 8080:80 --add-host=host.docker.internal:host-gateway angular-task-manager-web
+# http://localhost:8080
+```
+
+A imagem serve o build de produção com nginx e encaminha `/api` para `API_URL`, que por padrão é a API na máquina (`http://host.docker.internal:5186`). Para outra API, passe `-e API_URL=http://endereco:porta`. O `--add-host` só é necessário no Linux; o Docker Desktop já resolve `host.docker.internal`.
 
 ## Documentação
 
