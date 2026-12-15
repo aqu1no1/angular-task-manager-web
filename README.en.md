@@ -14,11 +14,15 @@ Angular front end of Task Manager, consuming the [ASP.NET Core API](https://gith
 
 **Stack:** `Angular` · `TypeScript` · `Tailwind CSS` · `RxJS` · `Signals` · `Reactive Forms` · `Transloco` · `Vitest` · `Playwright` · `Oxlint` · `Oxfmt` · `PNPM` · `Docker`
 
-> **Status:** Angular project created, with Tailwind, the design tokens and the screen routes; the screens are built following the [roadmap](docs/roadmap.md) (pt-BR) and the [issues](https://github.com/aqu1no1/angular-task-manager-web/issues).
+> **Status:** version `0.1.0`, with every screen of design 1.2.0, unit and E2E tests, a Docker image and a manual release. History is in the [CHANGELOG](CHANGELOG.md) (pt-BR).
 
 ## Demo
 
-> No demo yet: the GIF (`docs/assets/demo.gif`, `680` wide) comes with the first finished screen. Until then, the screens are in the [Task Manager design](https://github.com/aqu1no1/designs/tree/main/task-manager) and described in [Screens and flows](docs/diagramas/telas-e-fluxos.md) (pt-BR).
+<div align="center">
+  <img src="docs/assets/demo.gif" width="680" alt="Home, list filtered by status and search, detail of a task being completed and archived" />
+</div>
+
+Recorded with mocked data. The screens are in the [Task Manager design](https://github.com/aqu1no1/designs/tree/main/task-manager) and described in [Screens and flows](docs/diagramas/telas-e-fluxos.md) (pt-BR).
 
 ## Getting started
 
@@ -28,6 +32,16 @@ pnpm start          # http://localhost:4200
 ```
 
 > Requires the [API](https://github.com/aqu1no1/dotnet-task-manager-api) running at `http://localhost:5186`; the development proxy forwards `/api` to it. Quality and test commands are in [Tests and commands](docs/testes.md) (pt-BR).
+
+### With Docker
+
+```bash
+docker build -t angular-task-manager-web .
+docker run --rm -p 8080:80 --add-host=host.docker.internal:host-gateway angular-task-manager-web
+# http://localhost:8080
+```
+
+The image serves the production build with nginx and forwards `/api` to `API_URL`, which defaults to the API on the host machine (`http://host.docker.internal:5186`). For another API, pass `-e API_URL=http://host:port`. `--add-host` is only needed on Linux; Docker Desktop already resolves `host.docker.internal`.
 
 ## Documentation
 

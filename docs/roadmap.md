@@ -15,8 +15,8 @@ O plano é aprender Angular **escrevendo o código pessoalmente**, usando os doc
 - [x] **8. Adicionar testes Vitest**: componente, formulário e serviço HTTP simulado.
 - [ ] **9. Adicionar Playwright**: navegação e cadastro com API simulada.
 - [x] **10. Configurar Oxlint e Oxfmt**: comandos e verificações em CI.
-- [ ] **11. Adicionar Docker e CI**: build, quality, unit e E2E.
-- [ ] **12. Documentar CHANGELOG e release manual**: validar pipeline antes de publicar.
+- [x] **11. Adicionar Docker e CI**: build, quality, unit e E2E.
+- [x] **12. Documentar CHANGELOG e release manual**: validar pipeline antes de publicar.
 
 ## Critérios de sucesso inicial
 

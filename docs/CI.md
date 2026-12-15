@@ -23,13 +23,14 @@ CHANGELOG.md
 
 ## Pipeline CI
 
-O `.github/workflows/ci.yml` roda em todo Pull Request e em push na `main`, com três jobs em paralelo:
+O `.github/workflows/ci.yml` roda em todo Pull Request e em push na `main`, com quatro jobs em paralelo:
 
 | Job | Comandos |
 |---|---|
 | Lint and format | `pnpm lint` (Oxlint, avisos viram erro) e `pnpm format:check` (Oxfmt) |
 | Unit tests | `pnpm test` (Vitest pelo builder `@angular/build:unit-test`) |
 | Build | `pnpm build` (inclui a checagem dos templates pelo compilador Angular) |
+| Docker image | Build da imagem, sem publicar, e um teste rápido: a raiz e `/tasks` respondem com o `index.html`, e um arquivo inexistente dá 404 |
 
 Todos instalam com `pnpm install --frozen-lockfile` e Node 24. O job de E2E entra com o Playwright, na issue #20.
 
@@ -65,17 +66,15 @@ Se decidir testar fluxo real, configurar integração entre:
 
 O E2E full stack é uma **evolução futura**, não parte obrigatória do primeiro MVP.
 
-## Release manual proposta
+## Release manual
 
-```text
-Run workflow
-  -> versão informada (ex.: 0.1.0)
-  -> validar versão e seção do CHANGELOG
-  -> executar verificações necessárias
-  -> construir artefatos
-  -> criar tag v0.1.0, se ainda inexistente
-  -> publicar GitHub Release
-```
+O `.github/workflows/release.yml` segue o modelo do `dotnet-task-manager-api` e roda pelo **Run workflow** na `main`, informando a versão (`v0.1.0`):
+
+1. **Preflight:** a execução precisa estar na `main`, no último commit dela; a versão precisa seguir `vMAJOR.MINOR.PATCH` e bater com o `version` do `package.json`; o `CHANGELOG.md` precisa ter a seção `## [X.Y.Z] - AAAA-MM-DD`; e a tag e a release ainda não podem existir.
+2. **CI reutilizável:** roda o `ci.yml` inteiro pelo `workflow_call`.
+3. **Publicação:** faz o build, compacta o `dist` em `angular-task-manager-web_vX.Y.Z.zip`, tira as notas da seção do CHANGELOG, cria a tag anotada e publica a GitHub Release com o zip anexado.
+
+Antes de rodar: suba o `version` do `package.json`, transforme o `[Unreleased]` na seção datada e atualize os links no fim do CHANGELOG, num PR mergeado na `main`.
 
 Uma publicação do frontend **não deve disparar automaticamente** uma release da API .NET, nem o inverso.
 
@@ -91,11 +90,11 @@ O `CHANGELOG.md` segue o [Keep a Changelog 1.1.0](https://keepachangelog.com/pt-
 
 ## Docker
 
-- Objetivo: disponibilizar os arquivos estáticos de produção do Angular por servidor web em container.
-- Uma opção comum: build com Node/PNPM e imagem final com Nginx (multi-stage).
-- Configurar fallback de SPA para que rotas Angular funcionem após refresh.
-- Definir encaminhamento de `/api` para a API .NET no ambiente escolhido.
-- O Docker Compose do PostgreSQL permanece no **repositório da API**, conforme decisão anterior.
+- `Dockerfile` multi-stage: `node:24-alpine` instala com o lockfile congelado e roda `pnpm build`; a imagem final é `nginx:1.29-alpine` só com `dist/angular-task-manager-web/browser`.
+- `nginx.conf` é um template: na partida, o nginx troca `${API_URL}` pelo valor da variável (padrão `http://host.docker.internal:5186`). Se o host do `API_URL` não resolver, o nginx não sobe, em vez de subir com o proxy quebrado.
+- Rotas da aplicação caem no `index.html` (fallback de SPA). Arquivos estáticos inexistentes dão 404.
+- JS e CSS com hash no nome têm cache de um ano (`immutable`); `index.html`, traduções e o resto usam `no-cache`.
+- A imagem não é publicada em registro: a CI só garante que ela compila e responde. O Docker Compose do PostgreSQL permanece no **repositório da API**.
 
 ## Segurança e qualidade
 
