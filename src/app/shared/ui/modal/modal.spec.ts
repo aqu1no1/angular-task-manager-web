@@ -51,6 +51,17 @@ function setup() {
 }
 
 describe('Modal', () => {
+  it('ocupa a tela inteira no celular quando é um dialog', () => {
+    const { open, dialog, element } = setup();
+
+    open();
+
+    expect(dialog()?.className).toContain('max-sm:h-full');
+    expect(element.querySelector('[data-testid="modal-backdrop"]')?.className).toContain(
+      'max-sm:p-0',
+    );
+  });
+
   afterEach(() => {
     document.body.innerHTML = '';
   });

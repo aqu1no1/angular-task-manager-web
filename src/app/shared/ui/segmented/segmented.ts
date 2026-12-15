@@ -53,7 +53,7 @@ export interface SegmentedOption {
       <div class="grid auto-cols-fr grid-flow-col gap-2">
         @for (option of options(); track option.value) {
           <label
-            class="flex h-11 min-w-0 cursor-pointer items-center gap-2.5 rounded-field border px-3.5 has-focus-visible:shadow-focus"
+            class="flex h-11 min-w-0 cursor-pointer items-center gap-2.5 rounded-field border px-3.5 has-focus-visible:shadow-focus max-sm:gap-1.5 max-sm:px-2.5"
             [class]="
               option.value === current()
                 ? 'border-accent bg-[#F7F7FF] font-medium'

@@ -25,6 +25,8 @@ import { TaskDetailStore } from '@features/tasks/data-access/task-detail.store';
 import { canEdit } from '@features/tasks/domain/task-rules';
 import { CanLeave } from '@features/tasks/guards/unsaved-changes.guard';
 import { Task } from '@features/tasks/models/task';
+import { PHONE_BOTTOM_BAR_SPACE } from '@layout/bottom-bar/bottom-bar';
+import { MobileAppBar } from '@layout/header/mobile-app-bar/mobile-app-bar';
 import { Button } from '@shared/ui/button/button';
 import { EmptyState } from '@shared/ui/empty-state/empty-state';
 import { Icon } from '@shared/ui/icon/icon';
@@ -43,6 +45,9 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
  * já chega com ele aberto quando o status permite. Sair da página com
  * alterações no modal pede confirmação.
  *
+ * No celular, a barra superior tem o botão de voltar para a lista e as ações
+ * ficam fixas no rodapé.
+ *
  * Carregada sob demanda pela rota `/tasks/:id` em `app.routes.ts`.
  *
  * @example
@@ -58,6 +63,7 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
     EmptyState,
     Icon,
     LocalDatePipe,
+    MobileAppBar,
     PriorityIndicator,
     RouterLink,
     Skeleton,
@@ -70,8 +76,14 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
   ],
   providers: [TaskDetailStore],
   template: `
+    <app-mobile-app-bar
+      leading="back"
+      [title]="'tasks.detail.title' | transloco"
+      (leave)="back()"
+    />
     <main
-      class="mx-auto flex max-w-6xl flex-col gap-7 px-6 pt-10 pb-12 sm:px-12"
+      class="mx-auto flex max-w-6xl flex-col gap-7 px-4 pt-6 pb-12 sm:px-8 sm:pt-10 lg:px-12"
+      [class]="bottomBarSpace"
       [attr.aria-busy]="store.state() === 'loading'"
     >
       @if (store.state() !== 'success') {
@@ -80,7 +92,7 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
       @if (store.state() !== 'notFound') {
         <a
           routerLink="/tasks"
-          class="-mb-3 inline-flex items-center gap-1.5 self-start rounded-sm text-support text-ink-muted hover:text-ink"
+          class="-mb-3 inline-flex items-center gap-1.5 self-start rounded-sm text-support text-ink-muted hover:text-ink max-sm:hidden"
         >
           <app-icon name="arrow-left" />{{ 'tasks.detail.back' | transloco }}
         </a>
@@ -228,6 +240,7 @@ export class TaskDetail implements CanLeave {
   readonly edit = input<string>();
 
   protected readonly editing = signal(false);
+  protected readonly bottomBarSpace = PHONE_BOTTOM_BAR_SPACE;
 
   protected readonly notice = computed(() => {
     const task = this.store.task();
@@ -254,6 +267,10 @@ export class TaskDetail implements CanLeave {
 
   canLeave(): boolean | Promise<boolean> {
     return this.dialog()?.canLeave() ?? true;
+  }
+
+  protected back(): void {
+    void this.router.navigate(['/tasks']);
   }
 
   protected onSaved(task: Task): void {

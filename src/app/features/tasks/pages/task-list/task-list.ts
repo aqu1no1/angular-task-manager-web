@@ -2,11 +2,14 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 
+import { Viewport } from '@core/viewport/viewport';
 import { TaskConfirmations } from '@features/tasks/components/task-confirmations/task-confirmations';
 import { TaskFilters } from '@features/tasks/components/task-filters/task-filters';
 import { TASK_GRID } from '@features/tasks/components/task-row/task-row';
 import { TaskTable } from '@features/tasks/components/task-table/task-table';
 import { TaskListStore } from '@features/tasks/data-access/task-list.store';
+import { PHONE_BOTTOM_BAR, PHONE_BOTTOM_BAR_SPACE } from '@layout/bottom-bar/bottom-bar';
+import { MobileAppBar } from '@layout/header/mobile-app-bar/mobile-app-bar';
 import { pageRange } from '@features/tasks/models/page';
 import { Button } from '@shared/ui/button/button';
 import { EmptyState } from '@shared/ui/empty-state/empty-state';
@@ -28,6 +31,9 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
  * Cada linha tem a ação rápida do status e o menu "Mais ações". Depois de uma
  * ação, a lista e os contadores são recarregados sem voltar ao esqueleto.
  *
+ * No celular, a barra superior toma o lugar do título, as tarefas viram cards
+ * e Nova tarefa fica fixo no rodapé.
+ *
  * Carregada sob demanda pela rota `/tasks` em `app.routes.ts`.
  *
  * @example
@@ -41,6 +47,7 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
     Button,
     EmptyState,
     Icon,
+    MobileAppBar,
     Pagination,
     RouterLink,
     Skeleton,
@@ -51,9 +58,13 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
   ],
   providers: [TaskListStore],
   template: `
-    <main class="mx-auto flex max-w-6xl flex-col gap-6 px-6 pt-10 pb-12 sm:px-12">
-      <header class="flex flex-wrap items-end justify-between gap-4">
-        <div class="flex flex-col gap-1.5">
+    <app-mobile-app-bar [title]="'tasks.list.title' | transloco" />
+    <main
+      class="mx-auto flex max-w-6xl flex-col gap-6 px-4 pt-6 pb-12 sm:px-8 sm:pt-10 lg:px-12"
+      [class]="bottomBarSpace"
+    >
+      <header class="flex flex-wrap items-end justify-between gap-4 max-sm:contents">
+        <div class="flex flex-col gap-1.5 max-sm:sr-only">
           <h1 class="text-display tracking-[-0.02em]">{{ 'tasks.list.title' | transloco }}</h1>
           @if (store.summary(); as summary) {
             <p class="text-ink-muted" data-testid="task-count">
@@ -67,10 +78,12 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
             </p>
           }
         </div>
-        <a appButton routerLink="/tasks/new">
-          <app-icon name="plus" [strokeWidth]="2" />
-          {{ 'nav.newTask' | transloco }}
-        </a>
+        <div [class]="bottomBar">
+          <a appButton class="max-sm:flex-1" routerLink="/tasks/new">
+            <app-icon name="plus" [strokeWidth]="2" />
+            {{ 'nav.newTask' | transloco }}
+          </a>
+        </div>
       </header>
 
       <app-task-filters
@@ -83,27 +96,49 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
       <section id="task-results" [attr.aria-busy]="store.state() === 'loading'">
         @switch (store.state()) {
           @case ('loading') {
-            <div
-              class="overflow-hidden rounded-card border border-line bg-surface"
-              role="status"
-              [attr.aria-label]="'tasks.list.loading' | transloco"
-            >
-              <div [class]="grid + ' h-11 bg-[#FAFAFB]'">
-                <app-skeleton width="30%" height="8px" tone="soft" />
-              </div>
-              @for (row of skeletonRows; track row) {
-                <div [class]="grid + ' border-t border-line-soft py-4'" data-testid="skeleton-row">
-                  <div class="flex flex-col gap-2">
-                    <app-skeleton width="60%" />
-                    <app-skeleton width="40%" height="8px" tone="soft" />
+            @if (viewport.phone()) {
+              <div
+                class="flex flex-col gap-2"
+                role="status"
+                [attr.aria-label]="'tasks.list.loading' | transloco"
+              >
+                @for (row of skeletonRows; track row) {
+                  <div
+                    class="flex flex-col gap-3 rounded-card border border-line bg-surface p-3.5"
+                    data-testid="skeleton-row"
+                  >
+                    <app-skeleton width="70%" />
+                    <app-skeleton width="45%" height="20px" tone="soft" />
+                    <app-skeleton width="35%" tone="soft" />
                   </div>
-                  <app-skeleton width="80px" height="20px" />
-                  <app-skeleton width="60px" />
-                  <app-skeleton width="90px" />
-                  <app-skeleton class="justify-self-end" width="90px" height="28px" />
+                }
+              </div>
+            } @else {
+              <div
+                class="overflow-hidden rounded-card border border-line bg-surface"
+                role="status"
+                [attr.aria-label]="'tasks.list.loading' | transloco"
+              >
+                <div [class]="grid + ' h-11 bg-[#FAFAFB]'">
+                  <app-skeleton width="30%" height="8px" tone="soft" />
                 </div>
-              }
-            </div>
+                @for (row of skeletonRows; track row) {
+                  <div
+                    [class]="grid + ' border-t border-line-soft py-4'"
+                    data-testid="skeleton-row"
+                  >
+                    <div class="flex flex-col gap-2">
+                      <app-skeleton width="60%" />
+                      <app-skeleton width="40%" height="8px" tone="soft" />
+                    </div>
+                    <app-skeleton width="80px" height="20px" />
+                    <app-skeleton class="max-lg:hidden" width="60px" />
+                    <app-skeleton width="90px" />
+                    <app-skeleton class="justify-self-end" width="90px" height="28px" />
+                  </div>
+                }
+              </div>
+            }
           }
           @case ('error') {
             <app-empty-state
@@ -152,10 +187,12 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
           }
           @case ('success') {
             @if (store.page(); as page) {
-              <div class="overflow-hidden rounded-card border border-line bg-surface">
+              <div
+                class="overflow-hidden rounded-card border border-line bg-surface max-sm:overflow-visible max-sm:border-0 max-sm:bg-transparent"
+              >
                 <app-task-table [tasks]="page.items" />
                 <div
-                  class="flex flex-wrap items-center justify-between gap-3 border-t border-line-soft px-5 py-3"
+                  class="flex flex-wrap items-center justify-between gap-3 border-t border-line-soft px-5 py-3 max-sm:border-0 max-sm:px-0"
                 >
                   <span class="text-support text-ink-muted" data-testid="showing">
                     {{ 'tasks.list.showing' | transloco: range() }}
@@ -178,6 +215,9 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
 })
 export class TaskList {
   protected readonly store = inject(TaskListStore);
+  protected readonly viewport = inject(Viewport);
+  protected readonly bottomBar = PHONE_BOTTOM_BAR;
+  protected readonly bottomBarSpace = PHONE_BOTTOM_BAR_SPACE;
   protected readonly grid = TASK_GRID;
   protected readonly skeletonRows = [1, 2, 3, 4];
 

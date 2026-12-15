@@ -13,12 +13,13 @@ import {
   summaryFixture as summary,
   taskFixture as task,
 } from '@testing/tasks';
+import { provideViewport } from '@testing/viewport';
 import { TaskList } from './task-list';
 
 @Component({ template: '', changeDetection: ChangeDetectionStrategy.OnPush })
 class Blank {}
 
-async function setup(url = '/tasks') {
+async function setup(url = '/tasks', size: 'phone' | 'desktop' = 'desktop') {
   TestBed.configureTestingModule({
     imports: [translocoTesting()],
     providers: [
@@ -29,6 +30,7 @@ async function setup(url = '/tasks') {
         { path: 'tasks/new', component: Blank },
         { path: 'tasks/:id', component: Blank },
       ]),
+      provideViewport(size),
     ],
   });
   const harness = await RouterTestingHarness.create(url);
@@ -88,6 +90,24 @@ describe('TaskList', () => {
     expect(text('[data-testid="task-count"]')).toBe('32 tarefas · 3 atrasadas');
     expect(text('[data-testid="showing"]')).toBe('Mostrando 1–2 de 10');
     expect(text('[role="tab"][aria-selected="true"]')).toBe('Todas 32');
+  });
+
+  it('no celular mostra cards no lugar da tabela e Nova tarefa no rodapé', async () => {
+    const { listRequest, flushSummary, render, element } = await setup('/tasks', 'phone');
+
+    await render();
+    expect(element().querySelectorAll('[data-testid="skeleton-row"]')).toHaveLength(4);
+    expect(element().querySelector('[role="table"]')).toBeNull();
+
+    (await listRequest()).flush(page([task('a'), task('b')], 1, 2));
+    flushSummary();
+    await render();
+
+    expect(element().querySelectorAll('app-task-card')).toHaveLength(2);
+    expect(element().querySelector('app-task-row')).toBeNull();
+    expect(element().querySelector('app-mobile-app-bar')?.textContent).toContain('Tarefas');
+    const newTask = element().querySelector<HTMLAnchorElement>('main a[href="/tasks/new"]');
+    expect(newTask?.parentElement?.className).toContain('max-sm:fixed');
   });
 
   it('mudar um filtro grava na URL e volta para a página 1', async () => {

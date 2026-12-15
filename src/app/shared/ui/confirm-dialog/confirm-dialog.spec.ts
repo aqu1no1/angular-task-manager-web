@@ -50,6 +50,12 @@ describe('ConfirmDialog', () => {
     expect(text?.textContent).toContain('vai para Cancelada');
   });
 
+  it('continua centralizado no celular', () => {
+    const { element } = setup();
+
+    expect(element.querySelector('[role="alertdialog"]')?.className).not.toContain('max-sm:h-full');
+  });
+
   it('põe Voltar à esquerda com foco e o destrutivo à direita', () => {
     const { buttons } = setup();
 

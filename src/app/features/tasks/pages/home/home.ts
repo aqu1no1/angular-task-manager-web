@@ -12,6 +12,8 @@ import { StatusOverview } from '@features/tasks/components/home/status-overview/
 import { SummaryCards } from '@features/tasks/components/home/summary-cards/summary-cards';
 import { UpcomingList } from '@features/tasks/components/home/upcoming-list/upcoming-list';
 import { HomeStore } from '@features/tasks/data-access/home.store';
+import { PHONE_BOTTOM_BAR, PHONE_BOTTOM_BAR_SPACE } from '@layout/bottom-bar/bottom-bar';
+import { MobileAppBar } from '@layout/header/mobile-app-bar/mobile-app-bar';
 import { Button } from '@shared/ui/button/button';
 import { EmptyState } from '@shared/ui/empty-state/empty-state';
 import { Icon } from '@shared/ui/icon/icon';
@@ -40,6 +42,7 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
     Button,
     EmptyState,
     Icon,
+    MobileAppBar,
     LastCompleted,
     QuickCreate,
     RouterLink,
@@ -51,7 +54,11 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
   ],
   providers: [HomeStore],
   template: `
-    <main class="mx-auto flex max-w-6xl flex-col gap-7 px-6 pt-10 pb-12 sm:px-12">
+    <app-mobile-app-bar [title]="'nav.home' | transloco" />
+    <main
+      class="mx-auto flex max-w-6xl flex-col gap-7 px-4 pt-6 pb-12 sm:px-8 sm:pt-10 lg:px-12"
+      [class]="store.summaryState() === 'empty' ? '' : bottomBarSpace"
+    >
       <header class="flex flex-wrap items-end justify-between gap-4">
         <div class="flex flex-col gap-1.5">
           <span class="text-support text-ink-3 first-letter:uppercase" data-testid="today">{{
@@ -66,9 +73,11 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
           </h1>
         </div>
         @if (store.summaryState() !== 'empty') {
-          <a appButton routerLink="/tasks/new">
-            <app-icon name="plus" [strokeWidth]="2" />{{ 'nav.newTask' | transloco }}
-          </a>
+          <div [class]="bottomBar">
+            <a appButton class="max-sm:flex-1" routerLink="/tasks/new">
+              <app-icon name="plus" [strokeWidth]="2" />{{ 'nav.newTask' | transloco }}
+            </a>
+          </div>
         }
       </header>
 
@@ -135,6 +144,8 @@ import { Skeleton } from '@shared/ui/skeleton/skeleton';
 export class Home {
   private readonly language = inject(LanguageService);
   protected readonly store = inject(HomeStore);
+  protected readonly bottomBar = PHONE_BOTTOM_BAR;
+  protected readonly bottomBarSpace = PHONE_BOTTOM_BAR_SPACE;
 
   protected readonly now = inject(TimeProvider).now();
   protected readonly greeting = greetingAt(this.now);

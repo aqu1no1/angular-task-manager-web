@@ -38,7 +38,8 @@
     "language": "Idioma",
     "main": "Principal",
     "languageCurrent": "Idioma: {name}",
-    "breadcrumb": "Ruta de navegación"
+    "breadcrumb": "Ruta de navegación",
+    "openMenu": "Abrir menú"
   },
   "language": {
     "pt-BR": "Português (Brasil)",
@@ -132,7 +133,8 @@
       "searchLabel": "Buscar tareas",
       "tableLabel": "Lista de tareas",
       "loading": "Cargando tareas",
-      "moreActionsFor": "Más acciones: {title}"
+      "moreActionsFor": "Más acciones: {title}",
+      "filters": "Filtros"
     },
     "new": {
       "title": "Nueva tarea",

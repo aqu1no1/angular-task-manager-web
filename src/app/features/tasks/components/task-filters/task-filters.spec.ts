@@ -35,6 +35,28 @@ function setup() {
 describe('TaskFilters', () => {
   afterEach(() => vi.useRealTimers());
 
+  it('o botão Filtros mostra os filtros extras e quantos estão ativos', () => {
+    const { fixture, element, host } = setup();
+    const toggle = Array.from(element.querySelectorAll('button')).find((button) =>
+      button.textContent?.includes('Filtros'),
+    ) as HTMLButtonElement;
+    const extra = element.querySelector('#task-more-filters') as HTMLElement;
+
+    expect(toggle.getAttribute('aria-controls')).toBe('task-more-filters');
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(extra.className).toContain('max-lg:hidden');
+
+    toggle.click();
+    fixture.detectChanges();
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    expect(extra.className).not.toContain('max-lg:hidden');
+
+    expect(toggle.textContent?.replace(/\s+/g, ' ').trim()).toBe('Filtros');
+    host.filters.set({ ...DEFAULT_FILTERS, priority: 'High', overdue: true });
+    fixture.detectChanges();
+    expect(toggle.textContent?.replace(/\s+/g, ' ').trim()).toBe('Filtros · 2');
+  });
+
   it('mostra os contadores das abas quando o resumo chega', () => {
     const { fixture, element, host } = setup();
     const tabs = () =>

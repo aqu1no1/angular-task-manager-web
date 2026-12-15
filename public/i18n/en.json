@@ -38,7 +38,8 @@
     "language": "Language",
     "main": "Main",
     "languageCurrent": "Language: {name}",
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "openMenu": "Open menu"
   },
   "language": {
     "pt-BR": "Português (Brasil)",
@@ -132,7 +133,8 @@
       "searchLabel": "Search tasks",
       "tableLabel": "Task list",
       "loading": "Loading tasks",
-      "moreActionsFor": "More actions: {title}"
+      "moreActionsFor": "More actions: {title}",
+      "filters": "Filters"
     },
     "new": {
       "title": "New task",
